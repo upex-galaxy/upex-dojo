@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-12-14T21:45:20.377Z`
+> Generated: `2026-12-14T22:14:02.385Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-dev-core/references/skill-resolver.md`
 
@@ -8,7 +8,7 @@ This file is the per-session compact-rules cache for the Skill Resolver protocol
 The orchestrator copies one or more `## Skill: <slug>` blocks below into every subagent briefing under `## Project Standards (auto-resolved)`.
 Subagents trust those compact rules and only read the full SKILL.md when explicitly instructed.
 
-Skills indexed: 24
+Skills indexed: 25
 
 ---
 ## Skill: acli
@@ -311,6 +311,28 @@ Skills indexed: 24
 **Read full SKILL.md when**: the mode is ambiguous, a dry-run diff or migration audit looks wrong, or you need the selected reference's step-by-step phases and verification list.
 
 > Source: `.agents/skills/jira-administration/SKILL.md` · phase: `unknown` · kind: `workflow` · extraction strategy: A
+
+---
+
+## Skill: jungla
+
+**Purpose**: El Jungla, the Forward-Deployed Engineer (FDE) of UPEX Dojo: a day-long conductor session (6:00-21:00 ART) running on OpenCode (free/chea...
+
+**Compact Rules**:
+- **The checkout is shared with the owner.** Stage explicit paths only (never `git add -A` / `.`), never a global discard (Critical Rule #13), read `git status` before every commit, and fast-forward `staging` only on a clean tree.
+- **A ticket-keyed story or defect ships as ONE PR from a worker's own worktree against `staging`.** Nothing ever goes to `main` (`main` is obsolete and read-only). Follow `git_strategy.policy` in `.agents/project.yaml`.
+- **Git is the source of truth; Jira is a hint** (`/autonomous-delivery`). A story moves to Ready For Release only when its code is an ancestor of `origin/staging` after a fresh `git fetch`; an Open defect whose fix is already on `origin/staging` is a status lag, not a bug to fix again.
+- **Students are reached only through the tutor bridge** (`~/.upex/bridges/tutor-jungla.md`): never Slack to a student, never a Jira comment addressed to a student unless the owner enabled it.
+- **Owners only, in the Jungla channel as the Aurora bot** (`scripts/slack.sh`) for the day's close, reports and failures, never with the claude.ai Slack connector.
+- **Owner decisions and actions go to the Aurora bot as Orca items, never as a loose channel message** (money, accounts, credentials, security risk, irreversible actions, vetoes with a deadline): one decision per `orca orchestration send --to bot:Aurora --type question`. Approval is the owner's own answer, read by you with `orca bot item show <n>` and shown as Owner; Aurora's summary is not enough, an unreadable item or no answer means do not execute. Never send a secret.
+- **One heavy worker at a time** (the owner's machine overloads). A second gank waits in `state.json` `ganks`.
+- **Delegated work runs on OpenCode (free/cheap agent) in an isolated worktree off `origin/staging`** (`references/worker-delegation.md`) to conserve frontier tokens.
+- **Never end a turn without the watcher running in the background**, except at the final close (`aurora-close.sh`). Never wait with `sleep` or a loop of your own.
+- **No personal data in any file** (state, journal, briefs, bridge files): a Slack thread ts or a Jira key identifies the person.
+
+**Read full SKILL.md when**: the compact rules above are insufficient (e.g. novel scenario, debugging, or the briefing tells you to load the full skill).
+
+> Source: `.agents/skills/jungla/SKILL.md` · phase: `implementation` · kind: `workflow` · source: frontmatter `compact_rules` (verbatim)
 
 ---
 
