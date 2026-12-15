@@ -27,6 +27,10 @@ export default function AlertsPage() {
     })
   }
 
+  const visibleAlertKeys = Object.entries(visibleAlerts)
+    .filter(([, isVisible]) => isVisible)
+    .map(([key]) => key)
+
   return (
     <ComponentLayout>
       <h1 className="text-3xl font-bold mb-6" data-testid="page-title">Alerts</h1>
@@ -114,8 +118,9 @@ export default function AlertsPage() {
 
         <div data-testid="alerts-state">
           <h2 className="text-lg font-semibold">Alerts State:</h2>
+          <p data-testid="visible-alerts-count">Visible Count: {visibleAlertKeys.length}</p>
           <p data-testid="visible-alerts">
-            Visible: {Object.entries(visibleAlerts).filter(([, v]) => v).map(([k]) => k).join(", ") || "None"}
+            Visible ({visibleAlertKeys.length}): {visibleAlertKeys.join(", ") || "None"}
           </p>
         </div>
       </div>
