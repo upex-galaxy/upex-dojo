@@ -14,7 +14,10 @@
       "name": "board",
       "door": "src/features/board/index.ts",
       "exports": [
+        "DEFAULT_DELETE_TASK_ERROR",
         "DashboardBoard",
+        "DeleteTaskResolution",
+        "TASK_NOT_FOUND_DELETE_ERROR",
         "TaskBoard",
         "TaskBoardProps",
         "TaskCard",
@@ -22,7 +25,8 @@
         "TaskColumn",
         "TaskColumnProps",
         "TaskModal",
-        "TaskModalProps"
+        "TaskModalProps",
+        "resolveDeleteTaskResponse"
       ]
     },
     {
