@@ -1,5 +1,5 @@
-import { auth } from '@/lib/auth';
 import { NextResponse } from 'next/server';
+import { auth } from '@/lib/auth';
 
 // Routes that require authentication
 const protectedRoutes = ['/dashboard'];
@@ -11,11 +11,11 @@ export default auth((request) => {
   const { pathname } = request.nextUrl;
   const isLoggedIn = !!request.auth;
 
-  const isProtectedRoute = protectedRoutes.some((route) =>
-    pathname.startsWith(route)
+  const isProtectedRoute = protectedRoutes.some(route =>
+    pathname.startsWith(route),
   );
-  const isAuthRoute = authRoutes.some((route) =>
-    pathname.startsWith(route)
+  const isAuthRoute = authRoutes.some(route =>
+    pathname.startsWith(route),
   );
 
   // Redirect to login if accessing protected route without auth

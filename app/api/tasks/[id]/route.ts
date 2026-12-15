@@ -1,20 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getAuthUserId } from '@/lib/auth';
-import { db, tasks } from '@/db';
-import { eq, and } from 'drizzle-orm';
-import { z } from 'zod';
-
-const updateTaskSchema = z.object({
-  title: z.string().min(1).max(200).optional(),
-  description: z.string().max(2000).optional(),
-  priority: z.enum(['low', 'medium', 'high']).optional(),
-  status: z.enum(['backlog', 'in_progress', 'done']).optional(),
-  position: z.number().int().min(0).optional(),
-});
+import type { NextRequest } from 'next/server';
+import { getAuthUserId } from '@features/identity';
+import { deleteUserTask, getUserTask, updateUserTask } from '@features/tasks';
+import { NextResponse } from 'next/server';
 
 type Params = Promise<{ id: string }>;
 
-// GET /api/tasks/:id - Get a specific task
 export async function GET(request: NextRequest, { params }: { params: Params }) {
   try {
     const userId = await getAuthUserId(request);
@@ -24,22 +14,19 @@ export async function GET(request: NextRequest, { params }: { params: Params }) 
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const task = await db.query.tasks.findFirst({
-      where: and(eq(tasks.id, id), eq(tasks.userId, userId)),
-    });
-
+    const task = await getUserTask({ userId, taskId: id });
     if (!task) {
       return NextResponse.json({ error: 'Task not found' }, { status: 404 });
     }
 
     return NextResponse.json(task);
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Get task error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 
-// PUT /api/tasks/:id - Update a task
 export async function PUT(request: NextRequest, { params }: { params: Params }) {
   try {
     const userId = await getAuthUserId(request);
@@ -49,44 +36,21 @@ export async function PUT(request: NextRequest, { params }: { params: Params }) 
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Check if task exists and belongs to user
-    const existingTask = await db.query.tasks.findFirst({
-      where: and(eq(tasks.id, id), eq(tasks.userId, userId)),
-    });
-
-    if (!existingTask) {
-      return NextResponse.json({ error: 'Task not found' }, { status: 404 });
-    }
-
     const body = await request.json();
-    const parsed = updateTaskSchema.safeParse(body);
+    const result = await updateUserTask({ userId, taskId: id, body });
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: 'Validation failed', details: parsed.error.flatten() },
-        { status: 400 }
-      );
+    if (!result.ok) {
+      return NextResponse.json(result.payload, { status: result.status });
     }
 
-    const updateData = {
-      ...parsed.data,
-      updatedAt: new Date(),
-    };
-
-    const [updatedTask] = await db
-      .update(tasks)
-      .set(updateData)
-      .where(and(eq(tasks.id, id), eq(tasks.userId, userId)))
-      .returning();
-
-    return NextResponse.json(updatedTask);
-  } catch (error) {
+    return NextResponse.json(result.task);
+  }
+  catch (error) {
     console.error('Update task error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 
-// DELETE /api/tasks/:id - Delete a task
 export async function DELETE(request: NextRequest, { params }: { params: Params }) {
   try {
     const userId = await getAuthUserId(request);
@@ -96,21 +60,14 @@ export async function DELETE(request: NextRequest, { params }: { params: Params 
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Check if task exists and belongs to user
-    const existingTask = await db.query.tasks.findFirst({
-      where: and(eq(tasks.id, id), eq(tasks.userId, userId)),
-    });
-
-    if (!existingTask) {
+    const deleted = await deleteUserTask({ userId, taskId: id });
+    if (!deleted) {
       return NextResponse.json({ error: 'Task not found' }, { status: 404 });
     }
 
-    await db
-      .delete(tasks)
-      .where(and(eq(tasks.id, id), eq(tasks.userId, userId)));
-
     return NextResponse.json({ message: 'Task deleted successfully' });
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Delete task error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

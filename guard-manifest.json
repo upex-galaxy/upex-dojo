@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "features": [
+    {
+      "name": "api-docs",
+      "door": "src/features/api-docs/index.ts",
+      "exports": [
+        "createOpenApiResponse",
+        "openApiDocument",
+        "renderSwaggerHtml"
+      ]
+    },
+    {
+      "name": "board",
+      "door": "src/features/board/index.ts",
+      "exports": [
+        "DashboardBoard",
+        "TaskBoard",
+        "TaskBoardProps",
+        "TaskCard",
+        "TaskCardProps",
+        "TaskColumn",
+        "TaskColumnProps",
+        "TaskModal",
+        "TaskModalProps"
+      ]
+    },
+    {
+      "name": "identity",
+      "door": "src/features/identity/index.ts",
+      "exports": [
+        "LoginInput",
+        "LoginResult",
+        "RegisterInput",
+        "RegisterResult",
+        "auth",
+        "authenticateForToken",
+        "getAuthUserId",
+        "getUserProfile",
+        "handlers",
+        "isPracticeLoginEnabled",
+        "loginSchema",
+        "registerAccount",
+        "registerSchema",
+        "signIn",
+        "signOut"
+      ]
+    },
+    {
+      "name": "identity-ui",
+      "door": "src/features/identity-ui/index.ts",
+      "exports": [
+        "LoginForm",
+        "LoginFormProps",
+        "PracticeLogin",
+        "PracticeLoginProps",
+        "RegisterForm"
+      ]
+    },
+    {
+      "name": "practice",
+      "door": "src/features/practice/index.ts",
+      "exports": [
+        "CATEGORY_LABELS",
+        "ComponentCard",
+        "ComponentCardProps",
+        "ComponentLayout",
+        "ComponentLayoutProps",
+        "EXERCISES",
+        "EXERCISE_CATEGORIES",
+        "ExerciseCatalog",
+        "ExerciseCategory",
+        "ExerciseIconKey",
+        "ExerciseItem",
+        "filterExercises"
+      ]
+    },
+    {
+      "name": "qa-guide",
+      "door": "src/features/qa-guide/index.ts",
+      "exports": [
+        "CopyField",
+        "CopyFieldProps",
+        "GuideView",
+        "QaConfig",
+        "QaSelectorRow",
+        "QaShell",
+        "QaShellProps",
+        "QaTroubleItem",
+        "SelectorMap",
+        "SelectorMapProps",
+        "buildQaConfig"
+      ]
+    },
+    {
+      "name": "tasks",
+      "door": "src/features/tasks/index.ts",
+      "exports": [
+        "CreateTaskResult",
+        "MAX_TASKS_PER_USER",
+        "MoveTaskResult",
+        "TaskItemResult",
+        "createTaskSchema",
+        "createUserTask",
+        "deleteUserTask",
+        "getTaskCount",
+        "getUserTask",
+        "hasReachedTaskLimit",
+        "listUserTasks",
+        "moveUserTaskStatus",
+        "taskLimitError",
+        "updateStatusSchema",
+        "updateTaskSchema",
+        "updateUserTask"
+      ]
+    }
+  ],
+  "warnings": []
+}

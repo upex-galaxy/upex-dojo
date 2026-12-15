@@ -1,27 +1,26 @@
-import type React from "react"
-import "./globals.css"
-import { Inter, Playfair_Display } from "next/font/google"
-import { ThemeProvider } from "@/components/theme-provider"
-import { MainNav } from "@/components/main-nav"
-import { Footer } from "@/components/footer"
-import { Toaster } from "@/components/ui/toaster"
+import type React from 'react';
+import { Inter, Playfair_Display } from 'next/font/google';
+import { Footer } from '@/components/footer';
+import { MainNav } from '@/components/main-nav';
+import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/toaster';
+import './globals.css';
 
 const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-})
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
 
 const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-playfair",
-})
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-playfair',
+});
 
 export const metadata = {
-  title: "UPEX Dojo - QA Automation Practice",
-  description: "A platform for QA Automation Engineers to practice end-to-end testing",
-  generator: "v0.dev",
-}
+  title: 'UPEX Dojo - QA Automation Practice',
+  description: 'A platform for QA Automation Engineers to practice UI, API, and Kanban board testing',
+};
 
 export default async function RootLayout({
   children,
@@ -50,5 +49,5 @@ export default async function RootLayout({
         </ThemeProvider>
       </body>
     </html>
-  )
+  );
 }

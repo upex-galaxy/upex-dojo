@@ -1,6 +1,5 @@
-import { NextResponse } from 'next/server';
-import { openApiDocument } from '@/lib/swagger';
+import { createOpenApiResponse } from '@features/api-docs';
 
 export async function GET() {
-  return NextResponse.json(openApiDocument);
+  return createOpenApiResponse();
 }
