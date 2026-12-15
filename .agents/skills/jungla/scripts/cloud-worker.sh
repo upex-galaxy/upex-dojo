@@ -4,7 +4,8 @@
 # zero local coding worktrees or heavy builds run on the owner's Mac.
 #
 # Parameterized entirely by jungla.conf (sourcing it from the sibling skill dir):
-#   JUNGLA_CLOUD_BACKEND  - "antigravity-remote" (default) | "claude-cloud"
+#   JUNGLA_CLOUD_BACKEND  - "claude-cloud" (current) | "antigravity-remote"
+#   JUNGLA_CLOUD_MODEL    - model passed to the backend (claude-cloud: claude-sonnet-5-5)
 #   JUNGLA_REMOTE_PROJECT - remote project name/ID (e.g. "upex-obi-wan")
 #   JUNGLA_REMOTE_REPO    - GitHub repo "<owner>/<repo>" (e.g. "upex-galaxy/upex-obi-wan")
 #   JUNGLA_BRANCH         - base integration branch for PRs (e.g. "staging")
@@ -19,7 +20,7 @@
 #   --project <name>        Override JUNGLA_REMOTE_PROJECT
 #   --repo <owner/repo>     Override JUNGLA_REMOTE_REPO
 #   --base-branch <branch>  Override JUNGLA_BRANCH
-#   --backend <name>        Override JUNGLA_CLOUD_BACKEND (antigravity-remote|claude-cloud)
+#   --backend <name>        Override JUNGLA_CLOUD_BACKEND (claude-cloud|antigravity-remote)
 #   --timeout <seconds>     Max wall-clock seconds to wait (default: 1800)
 #   --log-file <path>       Transcript log path (default: $JUNGLA_STATE_DIR/runs/...)
 #   --dry-run               Print the exact command and prompt without executing
@@ -31,7 +32,7 @@ SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck disable=SC1091
 . "$SKILL_DIR/jungla.conf"
 
-BACKEND="${JUNGLA_CLOUD_BACKEND:-antigravity-remote}"
+BACKEND="${JUNGLA_CLOUD_BACKEND:-claude-cloud}"
 REMOTE_PROJECT="${JUNGLA_REMOTE_PROJECT:-}"
 REMOTE_REPO="${JUNGLA_REMOTE_REPO:-}"
 BASE_BRANCH="${JUNGLA_BRANCH:-staging}"
@@ -161,7 +162,14 @@ build_agy_args() {
 }
 
 build_claude_cloud_args() {
-  CLAUDE_ARGS=(claude --cloud -p "$PROMPT")
+  CLAUDE_ARGS=(claude --permission-mode auto)
+  if [ -n "$MODEL" ]; then
+    CLAUDE_ARGS+=(--model "$MODEL")
+  fi
+  if [ -n "$EFFORT" ]; then
+    CLAUDE_ARGS+=(--effort "$EFFORT")
+  fi
+  CLAUDE_ARGS+=(--cloud "$PROMPT")
 }
 
 if [ -z "$LOG_FILE" ]; then
@@ -177,6 +185,7 @@ case "$BACKEND" in
       echo "=== DRY RUN: cloud-worker.sh ==="
       echo "Backend:        $BACKEND"
       echo "Ticket:         $TICKET"
+      echo "Model:          ${MODEL:-<default>}"
       echo "Remote project: ${REMOTE_PROJECT:-<default>}"
       echo "Remote repo:    $REMOTE_REPO"
       echo "Base branch:    $BASE_BRANCH"
@@ -299,6 +308,7 @@ PYEOF
       echo "=== DRY RUN: cloud-worker.sh ==="
       echo "Backend:        $BACKEND"
       echo "Ticket:         $TICKET"
+      echo "Model:          ${MODEL:-<default>}"
       echo "Remote repo:    $REMOTE_REPO"
       echo "Base branch:    $BASE_BRANCH"
       echo "Timeout:        ${TIMEOUT_SECONDS}s"
@@ -317,10 +327,15 @@ PYEOF
 
     command -v claude >/dev/null 2>&1 || die "claude CLI not found in PATH"
     mkdir -p "$(dirname "$LOG_FILE")"
-    "${CLAUDE_ARGS[@]}" | tee "$LOG_FILE"
+    # claude --cloud needs a TTY (verified); script provides one and keeps the output in the log.
+    if script --version >/dev/null 2>&1; then
+      script -q -c "$(printf '%q ' "${CLAUDE_ARGS[@]}")" "$LOG_FILE" </dev/null
+    else
+      script -q "$LOG_FILE" "${CLAUDE_ARGS[@]}" </dev/null
+    fi
     ;;
 
   *)
-    die "unsupported JUNGLA_CLOUD_BACKEND: $BACKEND (expected: antigravity-remote | claude-cloud)"
+    die "unsupported JUNGLA_CLOUD_BACKEND: $BACKEND (expected: claude-cloud | antigravity-remote)"
     ;;
 esac

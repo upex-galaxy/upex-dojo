@@ -93,10 +93,10 @@ Small things you do yourself in the main checkout: a Jira transition, a read-onl
 | `references/missions.md` | the proactive missions and recurring duties (initial backlog) |
 | `references/bridge.md` | your side of the tutor bridge |
 | `references/worker-delegation.md` | OpenCode free-agent worker delegation in isolated worktrees |
-| `references/cloud-delegation.md` | Antigravity Remote (`agy --remote-agent`) cloud worker delegation and devbox probe notes |
+| `references/cloud-delegation.md` | Claude Code cloud (`claude --cloud`, current) and Antigravity Remote (`agy --remote-agent`) cloud worker delegation and devbox probe notes |
 | `references/owner-requests.md` | asking the owners for a decision or an action through the Aurora bot |
 | `references/learnings.md` | the live-skill log |
-| `scripts/cloud-worker.sh` | cloud-delegation wrapper (`agy --remote-agent`, `--dry-run`, `claude-cloud` fallback) |
+| `scripts/cloud-worker.sh` | cloud-delegation wrapper (`claude --cloud` on Sonnet now, `agy --remote-agent` later, `--dry-run`) |
 | `scripts/wait-jungla.sh` | the watcher (zero tokens); `--probe` prints the gank JQL and counts |
 | `scripts/bridge.sh` | write `answer` / `review-request` / `announce`, close an inbox file |
 | `scripts/slack.sh` | resolve the channel, post as the Aurora bot |
