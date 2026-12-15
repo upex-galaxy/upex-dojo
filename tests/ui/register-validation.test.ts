@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { registerSchema } from '@features/identity';
 import {
   extractRegisterApiError,
   validateRegisterForm,
@@ -30,6 +31,26 @@ describe('validateRegisterForm', () => {
     );
   });
 
+  it('accepts a 100-character name', () => {
+    const maxName = 'a'.repeat(100);
+    expect(validateRegisterForm({ ...validValues, name: maxName })).toBeNull();
+  });
+
+  it('rejects a name longer than 100 characters (OB-717)', () => {
+    const longName = 'a'.repeat(101);
+    expect(validateRegisterForm({ ...validValues, name: longName })).toBe(
+      'Name must be at most 100 characters',
+    );
+  });
+
+  it('rejects an email longer than 255 characters (OB-717)', () => {
+    const longEmail = `${'a'.repeat(244)}@example.com`;
+    expect(longEmail.length).toBe(256);
+    expect(validateRegisterForm({ ...validValues, email: longEmail })).toBe(
+      'Email must be at most 255 characters',
+    );
+  });
+
   it('rejects invalid email formats with a specific message (OB-522)', () => {
     for (const email of ['test@', 'user@invalid', 'not-an-email', '']) {
       expect(validateRegisterForm({ ...validValues, email })).toBe(
@@ -52,6 +73,60 @@ describe('validateRegisterForm', () => {
         confirmPassword: '12345',
       }),
     ).toBe('Password must be at least 6 characters');
+  });
+});
+
+describe('registerSchema', () => {
+  const validPayload = {
+    name: validValues.name,
+    email: validValues.email,
+    password: validValues.password,
+  };
+
+  it('trims name and email and accepts a 100-character name', () => {
+    const maxName = 'a'.repeat(100);
+    const parsed = registerSchema.safeParse({
+      ...validPayload,
+      name: `  ${maxName}  `,
+      email: `  ${validPayload.email}  `,
+    });
+
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.name).toBe(maxName);
+      expect(parsed.data.email).toBe(validPayload.email);
+    }
+  });
+
+  it('rejects a name longer than 100 characters with a validation message (OB-717)', () => {
+    const parsed = registerSchema.safeParse({
+      ...validPayload,
+      name: 'a'.repeat(101),
+    });
+
+    expect(parsed.success).toBe(false);
+    if (!parsed.success) {
+      expect(parsed.error.flatten().fieldErrors.name).toContain(
+        'Name must be at most 100 characters',
+      );
+    }
+  });
+
+  it('rejects an email longer than 255 characters with a validation message (OB-717)', () => {
+    const longEmail = `${'a'.repeat(244)}@example.com`;
+    expect(longEmail.length).toBe(256);
+
+    const parsed = registerSchema.safeParse({
+      ...validPayload,
+      email: longEmail,
+    });
+
+    expect(parsed.success).toBe(false);
+    if (!parsed.success) {
+      expect(parsed.error.flatten().fieldErrors.email).toContain(
+        'Email must be at most 255 characters',
+      );
+    }
   });
 });
 

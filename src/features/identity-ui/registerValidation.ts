@@ -35,11 +35,21 @@ function collectStringMessages(value: unknown, target: string[]): void {
 }
 
 export function validateRegisterForm(values: RegisterFormValues): string | null {
-  if (values.name.trim().length < 2) {
+  const trimmedName = values.name.trim();
+  if (trimmedName.length < 2) {
     return 'Name must be at least 2 characters';
   }
 
-  if (!emailSchema.safeParse(values.email.trim()).success) {
+  if (trimmedName.length > 100) {
+    return 'Name must be at most 100 characters';
+  }
+
+  const trimmedEmail = values.email.trim();
+  if (trimmedEmail.length > 255) {
+    return 'Email must be at most 255 characters';
+  }
+
+  if (!emailSchema.safeParse(trimmedEmail).success) {
     return 'Invalid email address';
   }
 
