@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { z } from 'zod';
 import { useForm, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
@@ -18,21 +17,10 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { ComponentLayout } from '@/components/component-layout';
-
-const formSchema = z.object({
-  firstName: z.string().min(2, { message: 'First name must be at least 2 characters' }),
-  lastName: z.string().min(2, { message: 'Last name must be at least 2 characters' }),
-  email: z.string().email({ message: 'Please enter a valid email address' }),
-  phone: z.string().min(10, { message: 'Phone number must be at least 10 digits' }),
-  address: z.string().min(5, { message: 'Address must be at least 5 characters' }),
-  city: z.string().min(2, { message: 'City must be at least 2 characters' }),
-  state: z.string().min(2, { message: 'Please select a state' }),
-  zipCode: z.string().min(5, { message: 'Zip code must be at least 5 characters' }),
-  country: z.string().min(2, { message: 'Please select a country' }),
-  saveInfo: z.boolean(),
-});
-
-type FormValues = z.infer<typeof formSchema>;
+import {
+  shippingInformationSchema,
+  type ShippingInformationFormValues,
+} from './schema';
 
 const countries = [
   { value: 'us', label: 'United States' },
@@ -63,8 +51,8 @@ const states = [
 export default function ShippingInformationPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ShippingInformationFormValues>({
+    resolver: zodResolver(shippingInformationSchema),
     shouldFocusError: true,
     defaultValues: {
       firstName: '',
@@ -80,12 +68,12 @@ export default function ShippingInformationPage() {
     },
   });
 
-  function onSubmit(_data: FormValues) {
+  function onSubmit(_data: ShippingInformationFormValues) {
     setIsSubmitted(true);
   }
 
-  function onInvalid(errors: FieldErrors<FormValues>) {
-    const firstKey = Object.keys(errors)[0] as keyof FormValues | undefined;
+  function onInvalid(errors: FieldErrors<ShippingInformationFormValues>) {
+    const firstKey = Object.keys(errors)[0] as keyof ShippingInformationFormValues | undefined;
     if (firstKey) {
       form.setFocus(firstKey);
     }
