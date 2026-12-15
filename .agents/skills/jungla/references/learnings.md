@@ -11,3 +11,15 @@ Format: `## AAAA-MM-DD · <title>` then what happened, the evidence, and what to
 - **Database**: UPEX Dojo runs on Neon PostgreSQL (`DATABASE_URL` in `.env`) with Drizzle ORM (`db/schema.ts`, `db/migrations/`), not Supabase (`JUNGLA_SUPABASE_REF` is intentionally empty in `jungla.conf`).
 - **Execution model**: El Jungla de UPEX Dojo and its delegated workers run on OpenCode free/cheap agents in isolated worktrees off `origin/staging` to conserve frontier tokens.
 - **Fresh worktrees**: a fresh worktree lacks `.claude/skills` (gitignored) and `.env`; provision it with `.env`, `bun install`, and `bun run agents:compat` before launching a worker.
+
+## 2026-12-15 · Dojo DB client, availability stamp, and PR review reality
+
+- **DB client**: the Dojo database is Neon over HTTP with `@neondatabase/serverless` (`neon()` in
+  `db/index.ts`), not the `postgres` package. A read-only audit runs as
+  `bun -e 'import { neon } from "@neondatabase/serverless"; const sql = neon(process.env.DATABASE_URL!)'`
+  and `select 1` plus `information_schema.tables` is the Phase 0 step 5 connectivity check.
+- **Availability stamp**: macOS `date +%FT%T%:z` emits a malformed value (`2026-12-15T06:01:44:z`).
+  Write `availability` with `date -u +%FT%TZ`.
+- **PR review is the real bottleneck**: `require_pr_reviews: 1` and auto-merge not available on
+  `upex-galaxy/upex-dojo` mean a defect or story PR cannot close itself. The day's queue has to be
+  planned in review cycles, not in PRs: ship the next cluster while the previous PR waits.
