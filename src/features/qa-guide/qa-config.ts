@@ -99,6 +99,8 @@ export function buildQaConfig(canvasUrl?: string | null): QaConfig {
       { surface: 'Identity', testId: 'register-submit-button', purpose: 'Creates a reusable practice account', route: '/register' },
       { surface: 'Board', testId: 'dashboard-page', purpose: 'Authenticated Kanban board container', route: '/dashboard' },
       { surface: 'Board', testId: 'new-task-button', purpose: 'Opens the create-task modal', route: '/dashboard' },
+      { surface: 'Board', testId: 'task-title-error', purpose: 'Announces the missing title when the create form is submitted empty', route: '/dashboard' },
+      { surface: 'Board', testId: 'task-limit-message', purpose: 'Explains the 30-task cap while New Task stays disabled', route: '/dashboard' },
       { surface: 'Board', testId: 'task-board', purpose: 'Three-column Kanban board grid', route: '/dashboard' },
       { surface: 'Board', testId: 'column-{id}', purpose: 'Column drop target (backlog, in_progress, done)', route: '/dashboard' },
       { surface: 'Board', testId: 'task-card-{id}', purpose: 'Individual task card container', route: '/dashboard' },

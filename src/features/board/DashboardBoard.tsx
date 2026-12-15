@@ -177,6 +177,7 @@ export function DashboardBoard() {
         <Button
           onClick={() => setIsModalOpen(true)}
           disabled={meta?.remaining === 0}
+          aria-describedby={meta?.remaining === 0 ? 'task-limit-message' : undefined}
           className="w-full sm:w-auto"
           data-testid="new-task-button"
         >
@@ -184,6 +185,19 @@ export function DashboardBoard() {
           New Task
         </Button>
       </div>
+
+      {meta && meta.remaining === 0 && (
+        <Alert role="status" data-testid="task-limit-message">
+          <AlertCircle className="h-4 w-4" />
+          <AlertDescription id="task-limit-message">
+            You reached the limit of
+            {' '}
+            {meta.maxAllowed}
+            {' '}
+            tasks. Delete a task to create a new one.
+          </AlertDescription>
+        </Alert>
+      )}
 
       {loadError && (
         <Alert variant="destructive" role="alert" data-testid="board-load-error">
