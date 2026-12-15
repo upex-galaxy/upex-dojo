@@ -1,11 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="dojo-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6D28D9" />
-      <stop offset="100%" stop-color="#06B6D4" />
+    <linearGradient id="obiwan-saber" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="obiwan-gold" x1="20" y1="12" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0D1117" />
-  <rect x="4" y="4" width="56" height="56" rx="11" stroke="url(#dojo-grad)" stroke-width="3" />
-  <path d="M18 22H46M22 22V44M42 22V44M16 30H48" stroke="url(#dojo-grad)" stroke-width="4" stroke-linecap="round" />
+  <rect width="64" height="64" rx="14" fill="#080D17" />
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="url(#obiwan-saber)" stroke-width="2.5" />
+  <path d="M18 46C14 39 14 25 22 18" stroke="url(#obiwan-saber)" stroke-width="3" stroke-linecap="round" />
+  <path d="M46 46C50 39 50 25 42 18" stroke="url(#obiwan-saber)" stroke-width="3" stroke-linecap="round" />
+  <path d="M32 14V44" stroke="url(#obiwan-saber)" stroke-width="4" stroke-linecap="round" />
+  <path d="M26 44H38" stroke="url(#obiwan-gold)" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M32 44V50" stroke="url(#obiwan-gold)" stroke-width="4" stroke-linecap="round" />
+  <circle cx="32" cy="14" r="3" fill="#F59E0B" />
 </svg>

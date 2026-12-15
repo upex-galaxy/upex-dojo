@@ -142,7 +142,7 @@ export function PracticeLogin({
       {!compact && (
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Sparkles className="h-4 w-4 text-cyan-400 shrink-0" />
+            <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
             <span>Instant private practice board</span>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground">
@@ -185,7 +185,7 @@ export function PracticeLogin({
       <p className="text-xs text-muted-foreground">
         Signing out closes access to this temporary board. Use
         {' '}
-        <Link href="/register" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
+        <Link href="/register" className="text-sky-700 hover:text-sky-600 dark:text-sky-300 dark:hover:text-sky-200 underline underline-offset-4">
           Register
         </Link>
         {' '}

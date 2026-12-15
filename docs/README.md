@@ -1,6 +1,6 @@
-# UPEX DOJO - Documentation
+# UPEX Obi Wan - Documentation
 
-Technical documentation for the UPEX DOJO platform authentication and API system.
+Technical documentation for the UPEX Obi Wan platform authentication and API system.
 
 ## Contents
 
@@ -11,15 +11,15 @@ Technical documentation for the UPEX DOJO platform authentication and API system
 
 ## Quick Links
 
-- **Live Site**: https://dojo.upexgalaxy.com
-- **API Docs (Swagger)**: https://dojo.upexgalaxy.com/api/docs
-- **OpenAPI Spec**: https://dojo.upexgalaxy.com/api/swagger.json
+- **Live Site**: https://obiwan.upexgalaxy.com
+- **API Docs (Swagger)**: https://obiwan.upexgalaxy.com/api/docs
+- **OpenAPI Spec**: https://obiwan.upexgalaxy.com/api/swagger.json
 
 ## System Overview
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        UPEX DOJO                                │
+│                        UPEX Obi Wan                                │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │   ┌─────────────┐     ┌─────────────┐     ┌─────────────┐      │

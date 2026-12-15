@@ -15,12 +15,12 @@ import { CopyField } from './CopyField';
 
 const OPENAPI_MCP_CONFIG = `{
   "mcpServers": {
-    "upex-dojo-api": {
+    "upex-obi-wan-api": {
       "command": "npx",
       "args": ["-y", "@ivotoby/openapi-mcp-server"],
       "env": {
-        "OPENAPI_SPEC_URL": "https://dojo.upexgalaxy.com/api/openapi.json",
-        "API_BASE_URL": "https://dojo.upexgalaxy.com"
+        "OPENAPI_SPEC_URL": "https://obiwan.upexgalaxy.com/api/openapi.json",
+        "API_BASE_URL": "https://obiwan.upexgalaxy.com"
       }
     }
   }
@@ -28,7 +28,7 @@ const OPENAPI_MCP_CONFIG = `{
 
 const DBHUB_CONFIG = `{
   "mcpServers": {
-    "upex-dojo-db": {
+    "upex-obi-wan-db": {
       "command": "npx",
       "args": ["-y", "@bytebase/dbhub", "--transport", "stdio"],
       "env": {
@@ -43,20 +43,20 @@ export function GuideView() {
     <div className="container max-w-4xl mx-auto px-4 py-10 sm:py-12 space-y-8" data-testid="guide-page">
       <div className="text-center space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <BookOpen className="h-7 w-7 text-cyan-400 shrink-0" />
+          <BookOpen className="h-7 w-7 text-sky-700 dark:text-sky-300 shrink-0" />
           <h1 className="text-3xl sm:text-4xl font-bold" data-testid="guide-title">
             Backend Integration Guide
           </h1>
         </div>
         <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-          Connect automated API tests, OpenAPI MCP clients, and read-only PostgreSQL checks to UPEX Dojo.
+          Connect automated API tests, OpenAPI MCP clients, and read-only PostgreSQL checks to UPEX Obi Wan.
         </p>
       </div>
 
       <Card className="border-primary/40 bg-primary/5" data-testid="credentials-cta-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <TestTube2 className="h-5 w-5 text-cyan-400 shrink-0" />
+            <TestTube2 className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             Looking for QA setup, selectors, or database access?
           </CardTitle>
           <CardDescription>
@@ -82,7 +82,7 @@ export function GuideView() {
       <Card data-testid="architecture-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Server className="h-5 w-5 text-cyan-400 shrink-0" />
+            <Server className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             System Architecture
           </CardTitle>
           <CardDescription>
@@ -92,8 +92,8 @@ export function GuideView() {
         <CardContent>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 py-4" data-testid="architecture-diagram">
             <div className="flex flex-col items-center">
-              <div className="w-36 h-24 bg-blue-950/60 border border-blue-500/60 rounded-lg flex flex-col items-center justify-center">
-                <Globe className="h-7 w-7 text-blue-400" />
+              <div className="w-36 h-24 bg-sky-50 dark:bg-sky-950/60 border border-sky-500/60 rounded-lg flex flex-col items-center justify-center">
+                <Globe className="h-7 w-7 text-sky-700 dark:text-sky-400" />
                 <span className="text-sm font-medium mt-1">Frontend</span>
               </div>
               <span className="text-xs text-muted-foreground mt-2">Next.js 15 App Router</span>
@@ -103,8 +103,8 @@ export function GuideView() {
             <div className="md:hidden text-2xl text-muted-foreground">&darr;</div>
 
             <div className="flex flex-col items-center">
-              <div className="w-36 h-24 bg-purple-950/60 border border-purple-500/60 rounded-lg flex flex-col items-center justify-center">
-                <Server className="h-7 w-7 text-purple-400" />
+              <div className="w-36 h-24 bg-amber-50 dark:bg-amber-950/50 border border-amber-500/60 rounded-lg flex flex-col items-center justify-center">
+                <Server className="h-7 w-7 text-amber-700 dark:text-amber-400" />
                 <span className="text-sm font-medium mt-1">REST API</span>
               </div>
               <span className="text-xs text-muted-foreground mt-2">Auth.js + JWT Bearer</span>
@@ -114,8 +114,8 @@ export function GuideView() {
             <div className="md:hidden text-2xl text-muted-foreground">&darr;</div>
 
             <div className="flex flex-col items-center">
-              <div className="w-36 h-24 bg-emerald-950/60 border border-emerald-500/60 rounded-lg flex flex-col items-center justify-center">
-                <Database className="h-7 w-7 text-emerald-400" />
+              <div className="w-36 h-24 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-500/60 rounded-lg flex flex-col items-center justify-center">
+                <Database className="h-7 w-7 text-emerald-700 dark:text-emerald-400" />
                 <span className="text-sm font-medium mt-1">Database</span>
               </div>
               <span className="text-xs text-muted-foreground mt-2">PostgreSQL (Neon)</span>
@@ -128,7 +128,7 @@ export function GuideView() {
         <AccordionItem value="openapi" className="border rounded-lg px-4">
           <AccordionTrigger className="text-base font-semibold" data-testid="accordion-openapi">
             <span className="flex items-center gap-2">
-              <FileJson className="h-4 w-4 text-cyan-400 shrink-0" />
+              <FileJson className="h-4 w-4 text-sky-700 dark:text-sky-300 shrink-0" />
               OpenAPI MCP &amp; REST Authentication
             </span>
           </AccordionTrigger>
@@ -136,7 +136,7 @@ export function GuideView() {
             <p>
               Fetch the live OpenAPI 3.0.0 schema from
               {' '}
-              <Link href="/api/openapi.json" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline underline-offset-4">
+              <Link href="/api/openapi.json" target="_blank" rel="noopener noreferrer" className="text-sky-700 dark:text-sky-300 underline underline-offset-4">
                 /api/openapi.json
               </Link>
               {' '}
@@ -155,7 +155,7 @@ export function GuideView() {
         <AccordionItem value="database" className="border rounded-lg px-4">
           <AccordionTrigger className="text-base font-semibold" data-testid="accordion-database">
             <span className="flex items-center gap-2">
-              <Key className="h-4 w-4 text-cyan-400 shrink-0" />
+              <Key className="h-4 w-4 text-sky-700 dark:text-sky-300 shrink-0" />
               Database Access (Read-only QA Role)
             </span>
           </AccordionTrigger>
@@ -167,7 +167,7 @@ export function GuideView() {
               {' '}
               Slack Canvas under
               {' '}
-              <Badge variant="secondary">UPEX Dojo (OB) / Database access</Badge>
+              <Badge variant="secondary">UPEX Obi Wan (OB) / Database access</Badge>
               . Never commit connection strings to git or paste them in chat.
             </p>
             <CopyField label="DBHub MCP template (replace placeholders locally)" value={DBHUB_CONFIG} multiline />

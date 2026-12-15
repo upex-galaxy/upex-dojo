@@ -300,9 +300,9 @@ const generator = new OpenApiGeneratorV3(registry.definitions);
 export const openApiDocument = generator.generateDocument({
   openapi: '3.0.0',
   info: {
-    title: 'UPEX DOJO API',
+    title: 'UPEX Obi Wan API',
     version: '1.0.0',
-    description: 'API for the UPEX DOJO QA practice platform. Provides authentication and task management endpoints.',
+    description: 'API for the UPEX Obi Wan QA Academy practice platform. Provides authentication and task management endpoints.',
     contact: {
       name: 'UPEX Galaxy',
       url: 'https://upexgalaxy.com',
@@ -314,7 +314,7 @@ export const openApiDocument = generator.generateDocument({
       description: 'Current host (same-origin)',
     },
     {
-      url: 'https://dojo.upexgalaxy.com',
+      url: 'https://obiwan.upexgalaxy.com',
       description: 'Staging (Practice environment)',
     },
     {

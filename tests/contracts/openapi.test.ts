@@ -26,7 +26,7 @@ describe('OpenAPI & Swagger contract', () => {
     const servers = openApiDocument.servers ?? [];
     expect(servers.length).toBeGreaterThanOrEqual(2);
     expect(servers[0]?.url).toBe('/');
-    expect(servers[1]?.url).toBe('https://dojo.upexgalaxy.com');
+    expect(servers[1]?.url).toBe('https://obiwan.upexgalaxy.com');
   });
 
   it('returns identical JSON payload via createOpenApiResponse and points Swagger UI to /api/openapi.json', async () => {

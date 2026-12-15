@@ -12,7 +12,7 @@
 
 The `/qa` page is generated against very different realities, three observed in this ecosystem:
 
-| Aspect | upex-dojo | agentic-dev-boilerplate | agentic-qa-boilerplate (canonical) |
+| Aspect | upex-obi-wan | agentic-dev-boilerplate | agentic-qa-boilerplate (canonical) |
 | --- | --- | --- | --- |
 | Auth | custom `POST /api/auth/login` → `{access_token, token_type, expires_in}` (jose HS256) | Supabase Auth: cookie `sb-<ref>-auth-token` + Bearer + `X-API-Key` | Supabase `POST /auth/v1/token?grant_type=password` → `{access_token,...}`; `bun run api:login` writes the token into `.auth/tokens.env` (never `.env`), curl reads it |
 | Docs UI | Swagger UI at `/api/docs` | Redoc at `/api-docu` | (consumer-defined) |

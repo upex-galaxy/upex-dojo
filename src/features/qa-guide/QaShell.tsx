@@ -3,7 +3,6 @@
 import type { QaConfig } from './qa-config';
 import { PracticeLogin } from '@features/identity-ui';
 import { ArrowDown } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -38,15 +37,11 @@ export function QaShell({
 
   return (
     <div className="pb-16" data-testid="qa-page">
-      <div className="relative overflow-hidden border-b border-border/70">
-        <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/dojo_ninja-QHGSv5kXbupUH9njcNAm7UAYY39rof.webp"
-          alt="UPEX Dojo banner"
-          fill
-          className="object-cover opacity-35"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/85 to-background" />
+      <div className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-sky-50 via-background to-background dark:from-[#060B16] dark:via-[#0B1528] dark:to-background">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-20 left-1/4 w-72 h-72 bg-sky-400/15 dark:bg-sky-500/15 rounded-full blur-3xl" />
+          <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-amber-400/15 dark:bg-amber-500/10 rounded-full blur-3xl" />
+        </div>
 
         <div className="relative z-10 max-w-[1120px] mx-auto px-4 py-10 sm:py-12 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
@@ -57,7 +52,7 @@ export function QaShell({
               {' '}
               · Staging
             </Badge>
-            <Badge variant="outline" className="text-xs text-cyan-300 border-cyan-500/40">
+            <Badge variant="outline" className="text-xs text-sky-700 dark:text-sky-300 border-sky-500/40 bg-sky-500/10">
               {config.stagingOrigin.replace('https://', '')}
             </Badge>
           </div>
@@ -67,7 +62,7 @@ export function QaShell({
               Software Testability Guide for QA
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Everything community testers and AI agents need to automate UPEX Dojo UI components, REST endpoints, and read-only database checks safely.
+              Everything community testers and AI agents need to automate UPEX Obi Wan UI components, REST endpoints, and read-only database checks safely.
             </p>
           </div>
 

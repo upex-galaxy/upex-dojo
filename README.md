@@ -1,4 +1,4 @@
-# UPEX DOJO
+# UPEX Obi Wan
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
@@ -8,13 +8,13 @@
 
 **QA Automation Practice Platform** - A training ground for QA engineers to practice UI and API automation testing.
 
-> **Live Demo:** [dojo.upexgalaxy.com](https://dojo.upexgalaxy.com) | **API Docs:** [/api/docs](https://dojo.upexgalaxy.com/api/docs)
+> **Live Demo:** [obiwan.upexgalaxy.com](https://obiwan.upexgalaxy.com) | **API Docs:** [/api/docs](https://obiwan.upexgalaxy.com/api/docs)
 
 ---
 
-## What is UPEX DOJO?
+## What is UPEX Obi Wan?
 
-UPEX DOJO is a full-stack web application designed specifically for QA automation practice. It provides:
+UPEX Obi Wan is a full-stack web application designed specifically for QA automation practice. It provides:
 
 - **24 UI Components** - Buttons, forms, tables, modals, and more for UI testing
 - **REST API** - Full CRUD operations with OpenAPI documentation for API testing
@@ -39,8 +39,8 @@ Use these credentials to login immediately:
 
 ```bash
 # Clone the repository
-git clone https://github.com/upex-galaxy/upex-dojo.git
-cd upex-dojo
+git clone https://github.com/upex-galaxy/upex-obi-wan.git
+cd upex-obi-wan
 
 # Install dependencies (requires Bun)
 bun install
@@ -128,7 +128,7 @@ Practice your automation skills with these UI components:
 
 ## API Reference
 
-Full REST API for practicing API automation. See interactive docs at [`/api/docs`](https://dojo.upexgalaxy.com/api/docs).
+Full REST API for practicing API automation. See interactive docs at [`/api/docs`](https://obiwan.upexgalaxy.com/api/docs).
 
 ### Authentication
 
@@ -154,22 +154,22 @@ Full REST API for practicing API automation. See interactive docs at [`/api/docs
 
 ```bash
 # Register
-curl -X POST https://dojo.upexgalaxy.com/api/auth/register \
+curl -X POST https://obiwan.upexgalaxy.com/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email": "test@example.com", "password": "Test123!", "name": "Test"}'
 
 # Login (get JWT token)
-curl -X POST https://dojo.upexgalaxy.com/api/auth/login \
+curl -X POST https://obiwan.upexgalaxy.com/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "testuser@upex.dev", "password": "Test123!"}'
 # Response: { "access_token": "eyJ...", "token_type": "Bearer", "expires_in": 86400 }
 
 # Get current user (with Bearer token)
-curl https://dojo.upexgalaxy.com/api/auth/me \
+curl https://obiwan.upexgalaxy.com/api/auth/me \
   -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
 
 # Create task (with Bearer token)
-curl -X POST https://dojo.upexgalaxy.com/api/tasks \
+curl -X POST https://obiwan.upexgalaxy.com/api/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   -d '{"title": "My Task", "status": "backlog", "priority": "medium"}'
@@ -180,7 +180,7 @@ curl -X POST https://dojo.upexgalaxy.com/api/tasks \
 ## Project Structure
 
 ```
-upex-dojo/
+upex-obi-wan/
 ├── app/
 │   ├── api/                    # REST API routes
 │   │   ├── auth/               # Authentication endpoints
@@ -268,8 +268,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Links
 
-- **Live App:** [dojo.upexgalaxy.com](https://dojo.upexgalaxy.com)
-- **API Docs:** [dojo.upexgalaxy.com/api/docs](https://dojo.upexgalaxy.com/api/docs)
+- **Live App:** [obiwan.upexgalaxy.com](https://obiwan.upexgalaxy.com)
+- **API Docs:** [obiwan.upexgalaxy.com/api/docs](https://obiwan.upexgalaxy.com/api/docs)
 - **GitHub:** [github.com/upex-galaxy](https://github.com/upex-galaxy)
 - **UPEX Galaxy:** [upexgalaxy.com](https://www.upexgalaxy.com)
 

@@ -4,17 +4,17 @@ One dated entry per learning, newest at the end: what turned out false, the trap
 
 Format: `## AAAA-MM-DD · <title>` then what happened, the evidence, and what to do next time.
 
-## 2026-12-14 · Initial UPEX Dojo (OB) setup facts
+## 2026-12-14 · Initial UPEX Obi Wan (OB) setup facts
 
 - **QA Assignee custom field on `upexguild1.atlassian.net` (`OB`)**: `.agents/jira-fields.json` maps `qa_assignee` to `customfield_10054` (whereas `customfield_10117` is `STEPS`). `scripts/bridge.sh announce ... auto` resolves `.qa_assignee.id` from `.agents/jira-fields.json` dynamically so it never breaks across Jira instances.
-- **Branch policy**: `staging` is the active default and Vercel deployment branch (`dojo.upexgalaxy.com`). `main` is obsolete and read-only; never target PRs or pushes to `main`.
-- **Database**: UPEX Dojo runs on Neon PostgreSQL (`DATABASE_URL` in `.env`) with Drizzle ORM (`db/schema.ts`, `db/migrations/`), not Supabase (`JUNGLA_SUPABASE_REF` is intentionally empty in `jungla.conf`).
-- **Execution model**: El Jungla de UPEX Dojo and its delegated workers run on OpenCode free/cheap agents in isolated worktrees off `origin/staging` to conserve frontier tokens.
+- **Branch policy**: `staging` is the active default and Vercel deployment branch (`obiwan.upexgalaxy.com`). `main` is obsolete and read-only; never target PRs or pushes to `main`.
+- **Database**: UPEX Obi Wan runs on Neon PostgreSQL (`DATABASE_URL` in `.env`) with Drizzle ORM (`db/schema.ts`, `db/migrations/`), not Supabase (`JUNGLA_SUPABASE_REF` is intentionally empty in `jungla.conf`).
+- **Execution model**: El Jungla de UPEX Obi Wan and its delegated workers run on OpenCode free/cheap agents in isolated worktrees off `origin/staging` to conserve frontier tokens.
 - **Fresh worktrees**: a fresh worktree lacks `.claude/skills` (gitignored) and `.env`; provision it with `.env`, `bun install`, and `bun run agents:compat` before launching a worker.
 
-## 2026-12-15 · Dojo DB client, availability stamp, and PR review reality
+## 2026-12-15 · UPEX Obi Wan DB client, availability stamp, and PR review reality
 
-- **DB client**: the Dojo database is Neon over HTTP with `@neondatabase/serverless` (`neon()` in
+- **DB client**: the UPEX Obi Wan database is Neon over HTTP with `@neondatabase/serverless` (`neon()` in
   `db/index.ts`), not the `postgres` package. A read-only audit runs as
   `bun -e 'import { neon } from "@neondatabase/serverless"; const sql = neon(process.env.DATABASE_URL!)'`
   and `select 1` plus `information_schema.tables` is the Phase 0 step 5 connectivity check.

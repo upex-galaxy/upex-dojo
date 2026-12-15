@@ -2,7 +2,7 @@
 
 When no gank is waiting and no heavy worker is running, the watcher's `PROACTIVE` slot gives you one block of work (`references/routine.md` Phase 2). Take the first mission with `status: ready` in `state.json` `missions` and do **one slice**: one OpenCode worker, or about an hour of your own reading and writing. A slice ends with a journal line and, when it produced something, a PR against `staging`, a Jira item, or a channel post.
 
-## Initial backlog (UPEX Dojo)
+## Initial backlog (UPEX Obi Wan)
 
 Copied into `state.json` `missions` on the first day.
 
@@ -12,7 +12,7 @@ Copied into `state.json` `missions` on the first day.
 | m2 | OpenAPI and API parity audit | ready | Compare `app/api/` routes (`auth/`, `tasks/`, `docs/`, `swagger.json/`) against `/api/swagger.json` and the `/guide` integration docs; open `OB` stories or defects for gaps. |
 | m3 | Multi-tenant & task-limit hardening | ready | Verify `session.user.id` filtering and the 30-task cap (`lib/task-limit.ts`) across all task endpoints and Drizzle queries; add missing unit tests. |
 | m4 | Backlog & context freshness | ready | Keep `OB` student stories hydrated and linked to accurate product/API/data context; escalate product-scope questions to `bot:Aurora`. |
-| m5 | Wednesday sprint review in `#jungla-dojo` | ready | Every Wednesday at Phase 4 close: blocked stories, open defects, stories ready for QA, and decisions taken, so the owners can review. |
+| m5 | Wednesday sprint review in `#jungla-obiwan` | ready | Every Wednesday at Phase 4 close: blocked stories, open defects, stories ready for QA, and decisions taken, so the owners can review. |
 
 ## Recurring duties
 

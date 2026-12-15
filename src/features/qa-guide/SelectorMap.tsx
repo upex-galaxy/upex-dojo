@@ -93,7 +93,7 @@ export function SelectorMap({ rows }: SelectorMapProps) {
                         <td className="p-3 whitespace-nowrap">
                           <Badge variant="secondary">{row.surface}</Badge>
                         </td>
-                        <td className="p-3 font-mono text-xs text-cyan-300 whitespace-nowrap">
+                        <td className="p-3 font-mono text-xs text-sky-700 dark:text-sky-300 whitespace-nowrap">
                           {row.testId}
                         </td>
                         <td className="p-3 font-mono text-xs text-muted-foreground whitespace-nowrap">
@@ -116,7 +116,7 @@ export function SelectorMap({ rows }: SelectorMapProps) {
                       <Badge variant="secondary">{row.surface}</Badge>
                       <span className="font-mono text-xs text-muted-foreground">{row.route}</span>
                     </div>
-                    <p className="font-mono text-xs text-cyan-300 break-all">{row.testId}</p>
+                    <p className="font-mono text-xs text-sky-700 dark:text-sky-300 break-all">{row.testId}</p>
                     <p className="text-xs text-muted-foreground">{row.purpose}</p>
                   </div>
                 ))}

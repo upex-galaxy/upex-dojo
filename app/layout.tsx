@@ -18,8 +18,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
-  title: 'UPEX Dojo - QA Automation Practice',
-  description: 'A platform for QA Automation Engineers to practice UI, API, and Kanban board testing',
+  title: 'UPEX Obi Wan - QA Academy & Automation Practice',
+  description: 'Jedi QA Academy onboarding platform for practicing UI, API, and Kanban board test automation',
 };
 
 export default async function RootLayout({
@@ -28,7 +28,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${playfair.variable} font-sans min-h-screen flex flex-col`}>
         <ThemeProvider>
           <div className="flex flex-col min-h-screen" data-testid="app-container">

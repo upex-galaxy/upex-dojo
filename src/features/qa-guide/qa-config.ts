@@ -36,7 +36,7 @@ export interface QaConfig {
   troubleshooting: QaTroubleItem[]
 }
 
-const STAGING_ORIGIN = 'https://dojo.upexgalaxy.com';
+const STAGING_ORIGIN = (process.env.NEXT_PUBLIC_APP_URL || 'https://obiwan.upexgalaxy.com').replace(/\/$/, '');
 
 export function buildQaConfig(canvasUrl?: string | null): QaConfig {
   const safeCanvasUrl = canvasUrl && /^https:\/\/[a-z0-9.-]+\/\S*$/i.test(canvasUrl)
@@ -44,7 +44,7 @@ export function buildQaConfig(canvasUrl?: string | null): QaConfig {
     : null;
 
   return {
-    projectName: 'UPEX Dojo',
+    projectName: 'UPEX Obi Wan',
     projectKey: 'OB',
     jiraUrl: 'https://upexguild1.atlassian.net/browse/OB',
     stagingOrigin: STAGING_ORIGIN,
@@ -58,7 +58,7 @@ export function buildQaConfig(canvasUrl?: string | null): QaConfig {
       guide: '/guide',
     },
     slackChannel: '#gremio-proyectos',
-    canvasSectionTitle: 'UPEX Dojo (OB) / Database access',
+    canvasSectionTitle: 'UPEX Obi Wan (OB) / Database access',
     canvasUrl: safeCanvasUrl,
     runnerEnvVars: ['STAGING_USER_EMAIL', 'STAGING_USER_PASSWORD'],
     dbEnvVars: [
@@ -143,7 +143,7 @@ export function buildQaConfig(canvasUrl?: string | null): QaConfig {
         id: 'localhost-swagger',
         symptom: 'Swagger UI requests fail or point to localhost',
         cause: 'The Servers dropdown in Swagger UI was switched to Local development.',
-        fix: 'Select "Current host (same-origin)" (/) or https://dojo.upexgalaxy.com at the top of /api/docs.',
+        fix: 'Select "Current host (same-origin)" (/) or https://obiwan.upexgalaxy.com at the top of /api/docs.',
       },
     ],
   };

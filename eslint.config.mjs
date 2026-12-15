@@ -8,7 +8,7 @@ import {
   GUARD_SHAPE,
 } from './eslint.config.base.js';
 
-const DOJO_GUARD_LAYERS = {
+const OBI_WAN_GUARD_LAYERS = {
   platform: [
     'src/platform/**',
     'db/index.ts',
@@ -24,11 +24,11 @@ const DOJO_GUARD_LAYERS = {
   app: ['app/**', 'components/**', 'middleware.ts', 'auth.ts', 'lib/**'],
 };
 
-const DOJO_GUARD_RULES = {
+const OBI_WAN_GUARD_RULES = {
   ...GUARD_RULES,
   settings: {
     guard: {
-      layers: DOJO_GUARD_LAYERS,
+      layers: OBI_WAN_GUARD_LAYERS,
     },
   },
 };
@@ -78,7 +78,7 @@ export default antfu(
     },
   },
   CLI_IMPORT_CLOSURE,
-  DOJO_GUARD_RULES,
+  OBI_WAN_GUARD_RULES,
   ...GUARD_SHAPE,
   RESTRICT_DB_IMPORTS,
 );

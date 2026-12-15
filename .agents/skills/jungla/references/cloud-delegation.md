@@ -6,11 +6,11 @@ All per-project values come from `jungla.conf`, so the exact same wrapper and re
 
 ## Configuration (`jungla.conf`)
 
-| Variable | Role | Example (`upex-dojo`) |
+| Variable | Role | Example (`upex-obi-wan`) |
 | --- | --- | --- |
 | `JUNGLA_CLOUD_BACKEND` | Cloud execution backend (`antigravity-remote` default, or `claude-cloud` fallback hook) | `"antigravity-remote"` |
-| `JUNGLA_REMOTE_PROJECT` | Antigravity Remote project name or ID passed to `--project` | `"upex-dojo"` |
-| `JUNGLA_REMOTE_REPO` | Target GitHub repository (`<owner>/<repo>`) cloned inside the devbox | `"upex-galaxy/upex-dojo"` |
+| `JUNGLA_REMOTE_PROJECT` | Antigravity Remote project name or ID passed to `--project` | `"upex-obi-wan"` |
+| `JUNGLA_REMOTE_REPO` | Target GitHub repository (`<owner>/<repo>`) cloned inside the devbox | `"upex-galaxy/upex-obi-wan"` |
 | `JUNGLA_BRANCH` | Integration base branch targeted by the worker's PR | `"staging"` |
 
 Optional runtime overrides (env vars or CLI flags): `JUNGLA_CLOUD_TIMEOUT` (default `1800`s), `JUNGLA_CLOUD_MODEL`, `JUNGLA_CLOUD_EFFORT`.
@@ -50,15 +50,15 @@ Supported flags:
 4. **Completion & parsing**: The worker ends its final response with parseable lines (`PR_URL:`, `BRANCH:`, `SUMMARY:`) followed by `JUNGLA_CLOUD_DONE_<TICKET>`. The PTY runner writes the stripped transcript to `--log-file`, prints `PR_URL`, `BRANCH`, and `SUMMARY` to stdout, and exits cleanly (`0` on sentinel, `124` on timeout).
 5. **Conductor verification**: El Jungla still owns verifying the opened PR (`gh pr view`, CI checks, git ancestry), Jira transitions, bridge notifications, and journal logging.
 
-## Live Devbox Probe Results (`upex-dojo`)
+## Live Devbox Probe Results (`upex-obi-wan`)
 
-Verified with non-destructive read-only probes against `agy --remote-agent` (`--project upex-dojo`):
+Verified with non-destructive read-only probes against `agy --remote-agent` (`--project upex-obi-wan`):
 
-- **Remote project attachment**: `--project upex-dojo` attaches cleanly to the existing `upex-dojo` remote project on the signed-in Google AI Ultra account (no `Project Not Found` fallback).
+- **Remote project attachment**: `--project upex-obi-wan` attaches cleanly to the existing `upex-obi-wan` remote project on the signed-in Google AI Ultra account (no `Project Not Found` fallback).
 - **OS / Environment**: Linux `x86_64` devbox (`devbox`, home `/home/antigravity`).
 - **Preinstalled toolchain**: `git` (`/usr/bin/git`), `gh` (`/opt/antigravity/bin/gh`), `bun` (`/usr/local/bun/bin/bun`), `node` (`/opt/nvm/current/bin/node`), `npm` (`/opt/nvm/current/bin/npm`), and `python3` (pyenv shim) are all preinstalled on `PATH`.
-- **GitHub auth & repo access**: `gh auth status` reports an active HTTPS login (`GH_TOKEN`) with `ADMIN` permission on `upex-galaxy/upex-dojo` (`gh repo view` and `git ls-remote` both succeed).
-- **1-time UI/auth prerequisite for `upex-dojo`**: **None** — `upex-dojo` is already provisioned and authenticated for clone, push, and PR creation.
+- **GitHub auth & repo access**: `gh auth status` reports an active HTTPS login (`GH_TOKEN`) with `ADMIN` permission on `upex-galaxy/upex-obi-wan` (`gh repo view` and `git ls-remote` both succeed).
+- **1-time UI/auth prerequisite for `upex-obi-wan`**: **None** — `upex-obi-wan` is already provisioned and authenticated for clone, push, and PR creation.
 
 ## Mirroring to Sibling Guild Repos (`upex-my-mentor`, `upex-soloq`)
 

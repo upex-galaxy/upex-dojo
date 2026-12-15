@@ -40,7 +40,7 @@ describe('Identity safety contracts', () => {
     expect(isPracticeLoginEnabled({ QA_PRACTICE_ENABLED: 'false', VERCEL_ENV: 'preview' })).toBe(false);
     expect(isPracticeLoginEnabled({ QA_PRACTICE_ENABLED: 'true' })).toBe(true);
     expect(isPracticeLoginEnabled({ VERCEL_ENV: 'preview' })).toBe(true);
-    expect(isPracticeLoginEnabled({ NEXTAUTH_URL: 'https://dojo.upexgalaxy.com' })).toBe(true);
+    expect(isPracticeLoginEnabled({ NEXTAUTH_URL: 'https://obiwan.upexgalaxy.com' })).toBe(true);
     expect(isPracticeLoginEnabled({ NEXTAUTH_URL: 'https://evil.example.com' })).toBe(false);
   });
 

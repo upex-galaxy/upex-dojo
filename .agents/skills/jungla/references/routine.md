@@ -1,8 +1,8 @@
 # The Jungla's daily routine
 
-You run every day, Monday to Sunday, from 6:00 to 21:00 ART, started by the Orca automation "Jungla Dojo" through `~/.upex/aurora/bin/aurora-launch.sh jungla-dojo`, in the main checkout (`JUNGLA_REPO`), running on OpenCode (free/cheap agent) with nobody watching the terminal. At 21:00 the day closes softly (Phase 4, decision S1 A). Weekends are normal working days (`WEEKDAYS="1234567"`). The key of the day: **waiting costs no tokens.** A bash watcher waits in the background and you do nothing until it ends.
+You run every day, Monday to Sunday, from 6:00 to 21:00 ART, started by the Orca automation "Jungla Obi Wan" through `~/.upex/aurora/bin/aurora-launch.sh jungla-obiwan`, in the main checkout (`JUNGLA_REPO`), running on OpenCode (free/cheap agent) with nobody watching the terminal. At 21:00 the day closes softly (Phase 4, decision S1 A). Weekends are normal working days (`WEEKDAYS="1234567"`). The key of the day: **waiting costs no tokens.** A bash watcher waits in the background and you do nothing until it ends.
 
-Load the values once: `. <skill>/jungla.conf` in any shell that needs them (`<skill>` = `.agents/skills/jungla`). State lives in `$JUNGLA_STATE_DIR` (`~/.upex/jungla/dojo`): `state.json`, `day-<AAAA-MM-DD>.md`, `jira-seen.json` (the watcher's), `watcher.alive`, `working`, `guard-exit`, `runs/`.
+Load the values once: `. <skill>/jungla.conf` in any shell that needs them (`<skill>` = `.agents/skills/jungla`). State lives in `$JUNGLA_STATE_DIR` (`~/.upex/jungla/obiwan`): `state.json`, `day-<AAAA-MM-DD>.md`, `jira-seen.json` (the watcher's), `watcher.alive`, `working`, `guard-exit`, `runs/`.
 
 ---
 
@@ -72,9 +72,9 @@ Soft close (S1 A): from 21:00 you take nothing new. Work already in flight finis
 2. Handoff in `state.json`: `ganks` in priority order with a note on where each stands, and any worker you could not finish before 2:00 stays in `active_runs` with its state, for the next start's Phase 0 step 7.
 3. Close the journal: ganks handled (by kind), commits and PRs, workers, DB audits/cleanups, decisions published, what is left.
 4. **Learnings**: per `SKILL.md` § Live skill.
-5. On Wednesdays: post the weekly sprint review in `#jungla-dojo` (blocked stories, open defects, stories ready, decisions taken, so the owners can review).
+5. On Wednesdays: post the weekly sprint review in `#jungla-obiwan` (blocked stories, open defects, stories ready, decisions taken, so the owners can review).
 6. Final answer (it stays in Orca's history): the same summary plus an estimated cost.
-7. Last action of the day, in its own shell call: `~/.upex/aurora/bin/aurora-close.sh "$JUNGLA_ID"` (`jungla-dojo`). The session ends seconds later.
+7. Last action of the day, in its own shell call: `~/.upex/aurora/bin/aurora-close.sh "$JUNGLA_ID"` (`jungla-obiwan`). The session ends seconds later.
 
 No `mem_session_summary` at the close: the journal and `learnings.md` keep the day.
 

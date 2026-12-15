@@ -4,7 +4,7 @@ The contract is `~/.upex/bridges/tutor-jungla.md`. Read it when you touch the br
 
 | Direction | Folder | You |
 | --- | --- | --- |
-| tutor -> Jungla | `$JUNGLA_INBOX` (`~/.upex/jungla/dojo/inbox/`) | read `student-blocker` and `story-status-request` files, close each into `inbox/done/` |
+| tutor -> Jungla | `$JUNGLA_INBOX` (`~/.upex/jungla/obiwan/inbox/`) | read `student-blocker` and `story-status-request` files, close each into `inbox/done/` |
 | Jungla -> tutor | `$JUNGLA_TUTOR_INBOX` (`~/.upex/aurora/tutor/inbox/`) | write `answer`, `review-request` and `story-ready-announce` files; read her `done/` to see how they went |
 
 `scripts/bridge.sh` does the mechanics so the format never drifts:

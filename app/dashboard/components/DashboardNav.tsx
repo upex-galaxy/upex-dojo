@@ -50,7 +50,7 @@ export function DashboardNav({ user }: DashboardNavProps) {
               data-testid="dashboard-logo"
             >
               <Home className="h-5 w-5" />
-              UPEX DOJO
+              UPEX Obi Wan
             </Link>
             <nav className="hidden md:flex items-center gap-4">
               {navItems.map((item) => (
