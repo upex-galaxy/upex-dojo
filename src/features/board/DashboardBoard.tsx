@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { TaskBoard } from './TaskBoard';
+import { resolveDeleteTaskResponse } from './taskDeleteResponse';
 import { TaskModal } from './TaskModal';
 
 export function DashboardBoard() {
@@ -105,11 +106,16 @@ export function DashboardBoard() {
         method: 'DELETE',
       });
 
-      if (response.ok) {
+      const payload = response.ok || response.status === 404
+        ? null
+        : await response.json().catch(() => null);
+      const resolution = resolveDeleteTaskResponse(response.status, payload);
+
+      if (resolution.shouldRefresh) {
         await fetchTasks();
       }
-      else {
-        setActionError('Could not delete task.');
+      if (resolution.errorMessage) {
+        setActionError(resolution.errorMessage);
       }
     }
     catch {
