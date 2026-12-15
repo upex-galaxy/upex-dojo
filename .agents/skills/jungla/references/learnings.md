@@ -11,3 +11,16 @@ Format: `## AAAA-MM-DD · <title>` then what happened, the evidence, and what to
 - **Database**: UPEX Dojo runs on Neon PostgreSQL (`DATABASE_URL` in `.env`) with Drizzle ORM (`db/schema.ts`, `db/migrations/`), not Supabase (`JUNGLA_SUPABASE_REF` is intentionally empty in `jungla.conf`).
 - **Execution model**: El Jungla de UPEX Dojo and its delegated workers run on OpenCode free/cheap agents in isolated worktrees off `origin/staging` to conserve frontier tokens.
 - **Fresh worktrees**: a fresh worktree lacks `.claude/skills` (gitignored) and `.env`; provision it with `.env`, `bun install`, and `bun run agents:compat` before launching a worker.
+
+## 2026-12-15 · Dojo DB client, availability stamp, and PR review reality
+
+- **DB client**: the Dojo database is Neon over HTTP with `@neondatabase/serverless` (`neon()` in
+  `db/index.ts`), not the `postgres` package. A read-only audit runs as
+  `bun -e 'import { neon } from "@neondatabase/serverless"; const sql = neon(process.env.DATABASE_URL!)'`
+  and `select 1` plus `information_schema.tables` is the Phase 0 step 5 connectivity check.
+- **Availability stamp**: macOS `date +%FT%T%:z` emits a malformed value (`2026-12-15T06:01:44:z`).
+  Write `availability` with `date -u +%FT%TZ`.
+- **PR review is not the real gate here**: `git_strategy.policy` asks `require_pr_reviews: 1`, but on
+  2026-12-15 `gh pr merge --squash --auto` merged PR #6 with no review once checks were green. So the
+  policy text and the host behaviour disagree: read the PR back (`gh pr view <n> --json state`) instead
+  of trusting either, and never assume a merged PR still carries a commit you pushed after it.
