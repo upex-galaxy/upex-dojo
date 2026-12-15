@@ -35,7 +35,7 @@ export function ComponentCard({ name, icon: Icon, href, category, goal }: Compon
               {name}
             </CardTitle>
           </div>
-          <div className="shrink-0 rounded-md bg-primary/15 p-2 text-cyan-400 group-hover:bg-primary/25 transition-colors">
+          <div className="shrink-0 rounded-md bg-primary/10 dark:bg-primary/15 p-2 text-sky-700 dark:text-sky-300 group-hover:bg-primary/20 transition-colors">
             <Icon className="h-5 w-5" data-testid="component-card-icon" />
           </div>
         </CardHeader>

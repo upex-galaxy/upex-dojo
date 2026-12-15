@@ -14,7 +14,7 @@ paths: []
 
 ## Product Overview
 
-UPEX Dojo (Jira project `OB`, Onboarding) is a QA automation practice platform used as a target for UI (Playwright), API, and database testing by UPEX students and external automation repos:
+UPEX Obi Wan (Jira project `OB`, Onboarding) is a QA automation practice platform used as a target for UI (Playwright), API, and database testing by UPEX students and external automation repos:
 
 - **Frontend:** Public component gallery (24 UI components) for testing practice (`/components`), plus an integration guide (`/guide`).
 - **Dashboard:** Authenticated Kanban task board with drag & drop (`/dashboard`, `/dashboard/profile`) using `@dnd-kit`.
@@ -57,5 +57,5 @@ The `<aspect>-context` skills this project created (`/project-context context-sk
 <!-- project-skills:start -->
 | Skill | Load when | Triggers | Loaded by | Unless |
 | --- | --- | --- | --- | --- |
-| `jungla` | El Jungla de UPEX Dojo (`OB`) FDE session, daily routine, ganks, or tutor bridge | `\b(?:el\s+)?jungla\b`, `jungla-dojo`, `\bgank(?:ear\|s)?\b`, `forward-deployed engineer` | `jungla-dojo` agent | `ticket-work`, `code-quickref`, `git` |
+| `jungla` | El Jungla de UPEX Obi Wan (`OB`) FDE session, daily routine, ganks, or tutor bridge | `\b(?:el\s+)?jungla\b`, `jungla-obiwan`, `\bgank(?:ear\|s)?\b`, `forward-deployed engineer` | `jungla-obiwan` agent | `ticket-work`, `code-quickref`, `git` |
 <!-- project-skills:end -->

@@ -1,4 +1,4 @@
-const PRACTICE_HOST_PATTERN = /(?:^|\.)dojo\.upexgalaxy\.com$|\.vercel\.app$|^localhost(?::\d+)?$/i;
+const PRACTICE_HOST_PATTERN = /(?:^|\.)obiwan\.upexgalaxy\.com$|\.vercel\.app$|^localhost(?::\d+)?$/i;
 
 export function isPracticeLoginEnabled(env: Record<string, string | undefined> = process.env): boolean {
   const explicit = env.QA_PRACTICE_ENABLED?.trim().toLowerCase();

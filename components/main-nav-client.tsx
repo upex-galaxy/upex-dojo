@@ -8,14 +8,17 @@ import {
   LogIn,
   LogOut,
   Menu,
+  Moon,
+  Sun,
   TestTube2,
   User,
   UserPlus,
 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
+import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -56,7 +59,16 @@ const AUTH_LINKS = [
 
 export function MainNavClient({ user }: MainNavClientProps) {
   const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted ? resolvedTheme !== 'light' : true;
+  const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
 
   const getInitials = (name: string) =>
     name
@@ -76,16 +88,16 @@ export function MainNavClient({ user }: MainNavClientProps) {
         data-testid="app-logo-link"
       >
         <span
-          className="font-[family-name:var(--font-playfair)] text-2xl font-bold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-cyan-400 to-purple-400"
+          className="font-[family-name:var(--font-playfair)] text-2xl font-bold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-sky-700 via-sky-500 to-amber-600 dark:from-sky-300 dark:via-cyan-200 dark:to-amber-300"
           data-testid="app-logo-upex"
         >
           UPEX
         </span>
         <span
           className="text-2xl font-light italic text-foreground"
-          data-testid="app-logo-dojo"
+          data-testid="app-logo-obiwan"
         >
-          Dojo
+          Obi Wan
         </span>
       </Link>
 
@@ -108,6 +120,20 @@ export function MainNavClient({ user }: MainNavClientProps) {
             <span>{link.label}</span>
           </Link>
         ))}
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          data-testid="theme-toggle-button"
+        >
+          {isDark
+            ? <Sun className="h-4 w-4 text-amber-400" />
+            : <Moon className="h-4 w-4 text-sky-700" />}
+        </Button>
 
         {user
           ? (
@@ -187,7 +213,19 @@ export function MainNavClient({ user }: MainNavClientProps) {
             )}
       </nav>
 
-      <div className="flex items-center ml-auto md:hidden">
+      <div className="flex items-center gap-1 ml-auto md:hidden">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          data-testid="mobile-theme-toggle-button"
+        >
+          {isDark
+            ? <Sun className="h-5 w-5 text-amber-400" />
+            : <Moon className="h-5 w-5 text-sky-700" />}
+        </Button>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
             <Button
@@ -204,7 +242,7 @@ export function MainNavClient({ user }: MainNavClientProps) {
             <SheetHeader>
               <SheetTitle className="text-left">Navigation</SheetTitle>
               <SheetDescription className="sr-only">
-                Browse UPEX Dojo exercises, QA guide, API documentation, and account actions.
+                Browse UPEX Obi Wan exercises, QA guide, API documentation, and account actions.
               </SheetDescription>
             </SheetHeader>
             <nav className="flex flex-col gap-2 mt-6" aria-label="Mobile navigation">

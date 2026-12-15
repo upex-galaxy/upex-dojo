@@ -21,7 +21,7 @@ export default function SeparatorsPage() {
           <h2 className="text-xl font-semibold" data-testid="horizontal-title">Horizontal Separator</h2>
           <div className="space-y-4" data-testid="horizontal-example">
             <div>
-              <h4 className="text-sm font-medium leading-none" data-testid="section-heading">UPEX DOJO</h4>
+              <h4 className="text-sm font-medium leading-none" data-testid="section-heading">UPEX Obi Wan</h4>
               <p className="text-sm text-muted-foreground" data-testid="section-description">
                 An open-source UI component library for QA automation practice.
               </p>

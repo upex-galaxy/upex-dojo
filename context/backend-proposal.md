@@ -1,6 +1,6 @@
-# Propuesta de Implementación: Backend API para upex-dojo
+# Propuesta de Implementación: Backend API para upex-obi-wan
 
-> **Objetivo**: Agregar backend API con autenticación, base de datos PostgreSQL y OpenAPI spec al proyecto upex-dojo para hacerlo compatible con el boilerplate de test automation y el MCP DBHUB.
+> **Objetivo**: Agregar backend API con autenticación, base de datos PostgreSQL y OpenAPI spec al proyecto upex-obi-wan para hacerlo compatible con el boilerplate de test automation y el MCP DBHUB.
 
 **Versión**: 3.1
 **Última actualización**: 2026-02-09
@@ -38,7 +38,7 @@
 
 ## Estado Actual del Proyecto
 
-### Lo que YA tiene upex-dojo:
+### Lo que YA tiene upex-obi-wan:
 
 | Componente | Estado | Notas |
 |------------|--------|-------|
@@ -47,7 +47,7 @@
 | Component Gallery | OK | 24 componentes para practicar testing |
 | Drag & Drop (@dnd-kit) | OK | Ya instalado, perfecto para Kanban |
 | TypeScript | OK | Tipado completo |
-| Staging (Práctica) | OK | dojo.upexgalaxy.com |
+| Staging (Práctica) | OK | obiwan.upexgalaxy.com |
 | data-testid | OK | Ya implementados |
 
 ### Lo que FALTA (requerido por este boilerplate):
@@ -97,7 +97,7 @@
 | **Drizzle ORM** | Type-safe, ligero, excelente con PostgreSQL y Neon |
 | **Auth.js v5** | Estándar Next.js, soporta Credentials + JWT |
 | **next-swagger-doc** | Genera OpenAPI 3.0 desde API routes (ver nota de compatibilidad abajo) |
-| **@dnd-kit** | Ya instalado en upex-dojo, ideal para Kanban |
+| **@dnd-kit** | Ya instalado en upex-obi-wan, ideal para Kanban |
 
 ### Enfoque de Base de Datos Compartida
 
@@ -400,7 +400,7 @@ jobs:
 Para un reset total (restaurar a estado inicial), usamos el comando `reset` de Neon:
 
 ```
-staging (branch única) ──────► dojo.upexgalaxy.com (ambiente de práctica)
+staging (branch única) ──────► obiwan.upexgalaxy.com (ambiente de práctica)
   │
   └── (se resetea cuando sea necesario con db-cleanup.yml cada 48h)
 ```
@@ -409,7 +409,7 @@ staging (branch única) ──────► dojo.upexgalaxy.com (ambiente de p
 
 ```bash
 # Reset staging al estado de main (NO cambia el connection string)
-neon branches reset staging --project-id upex-dojo --parent
+neon branches reset staging --project-id upex-obi-wan --parent
 ```
 
 > **IMPORTANTE**: Usar `neon branches reset` en lugar de eliminar y recrear la branch. Cuando se elimina y recrea una branch, el connection string cambia porque se genera un nuevo compute endpoint, lo cual rompe la configuración de DBHUB MCP y el `.env.local` de los estudiantes. El comando `reset --parent` reemplaza todos los datos con el estado de `main` pero **preserva el connection string**.
@@ -484,7 +484,7 @@ postgres://qa_student:StudentPass123!@ep-cool-rain-123456.us-east-2.aws.neon.tec
 ```toml
 # dbhub.toml (para conectar desde este boilerplate)
 [[databases]]
-id = "upex-dojo"
+id = "upex-obi-wan"
 dsn = "postgres://qa_student:StudentPass123!@ep-cool-rain-123456.us-east-2.aws.neon.tech/neondb?sslmode=require"
 ```
 
@@ -493,7 +493,7 @@ dsn = "postgres://qa_student:StudentPass123!@ep-cool-rain-123456.us-east-2.aws.n
 ```json
 {
   "mcpServers": {
-    "upex-dojo-db": {
+    "upex-obi-wan-db": {
       "command": "npx",
       "args": [
         "@bytebase/dbhub@latest",
@@ -510,12 +510,12 @@ dsn = "postgres://qa_student:StudentPass123!@ep-cool-rain-123456.us-east-2.aws.n
 ```toml
 # dbhub.toml - múltiples bases de datos
 [[databases]]
-id = "upex-dojo-staging"
+id = "upex-obi-wan-staging"
 dsn = "postgres://qa_student:pass@ep-staging.neon.tech/neondb?sslmode=require"
 
 [[databases]]
-id = "upex-dojo-local"
-dsn = "postgres://postgres:pass@localhost:5432/upex_dojo"
+id = "upex-obi-wan-local"
+dsn = "postgres://postgres:pass@localhost:5432/upex_obi_wan"
 
 [[databases]]
 id = "demo-sqlite"
@@ -531,9 +531,9 @@ dsn = "sqlite:///./demo.db"
 | Ambiente | URL App | URL API | Database (Neon) | Propósito |
 |----------|---------|---------|-----------------|-----------|
 | Local | localhost:3000 | localhost:3000/api | Neon (compartida) | Desarrollo |
-| Staging | dojo.upexgalaxy.com | dojo.upexgalaxy.com/api | Neon (compartida) | Práctica QA |
+| Staging | obiwan.upexgalaxy.com | obiwan.upexgalaxy.com/api | Neon (compartida) | Práctica QA |
 
-> **Nota**: Este proyecto es exclusivamente para práctica. No existe ambiente de producción. La URL `dojo.upexgalaxy.com` es el ambiente de staging/práctica.
+> **Nota**: Este proyecto es exclusivamente para práctica. No existe ambiente de producción. La URL `obiwan.upexgalaxy.com` es el ambiente de staging/práctica.
 
 ### Consideración: Cold Start de Neon
 
@@ -547,9 +547,9 @@ DATABASE_URL="postgres://user:pass@ep-xxx.us-east-2.aws.neon.tech/neondb?sslmode
 NEXTAUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="dev-secret-change-in-staging"
 
-# Vercel Environment Variables (staging - dojo.upexgalaxy.com)
+# Vercel Environment Variables (staging - obiwan.upexgalaxy.com)
 DATABASE_URL="postgres://user:pass@ep-xxx.us-east-2.aws.neon.tech/neondb?sslmode=require"
-NEXTAUTH_URL="https://dojo.upexgalaxy.com"
+NEXTAUTH_URL="https://obiwan.upexgalaxy.com"
 NEXTAUTH_SECRET="staging-secret-key"
 ```
 
@@ -566,8 +566,8 @@ const envDataMap: Record<Environment, { base: string, api: string, user: {...} }
     user: userCredentialsMap.local,
   },
   devstage: {
-    base: 'https://dojo.upexgalaxy.com',
-    api: 'https://dojo.upexgalaxy.com/api',
+    base: 'https://obiwan.upexgalaxy.com',
+    api: 'https://obiwan.upexgalaxy.com/api',
     user: userCredentialsMap.devstage,
   },
 };
@@ -584,12 +584,12 @@ DEVSTAGE_USER_PASSWORD=Test123!
 
 ---
 
-## Estructura de Archivos (upex-dojo)
+## Estructura de Archivos (upex-obi-wan)
 
 ### Nuevos Archivos (~25 archivos)
 
 ```
-upex-dojo/
+upex-obi-wan/
 ├── .github/
 │   └── workflows/
 │       └── db-cleanup.yml     # Limpieza automática cada 48h
@@ -665,10 +665,10 @@ upex-dojo/
 
 ## Diseño UI (Especificaciones)
 
-### Paleta de Colores (consistente con upex-dojo actual)
+### Paleta de Colores (consistente con upex-obi-wan actual)
 
 ```css
-/* Mantener el tema actual de upex-dojo */
+/* Mantener el tema actual de upex-obi-wan */
 --primary: hsl(220, 90%, 56%);      /* Azul UPEX */
 --secondary: hsl(280, 85%, 65%);    /* Morado accent */
 --background: hsl(0, 0%, 100%);     /* Blanco */
@@ -798,7 +798,7 @@ Una vez implementado, el boilerplate podrá probar:
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    UPEX DOJO (Next.js)                          │
+│                    UPEX Obi Wan (Next.js)                          │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐ │
 │  │   Landing   │  │   Login/    │  │       Dashboard         │ │
 │  │    Page     │  │  Register   │  │  ┌─────────────────┐    │ │
@@ -818,7 +818,7 @@ Una vez implementado, el boilerplate podrá probar:
 ┌─────────────────────────────────────────────────────────────────┐
 │                     NEON (PostgreSQL)                            │
 │  ┌──────────────────────────────────────────────────────────┐  │
-│  │                    PROJECT: upex-dojo                     │  │
+│  │                    PROJECT: upex-obi-wan                     │  │
 │  │  ┌────────────┐  ┌────────────┐  ┌────────────────────┐  │  │
 │  │  │   main     │  │  staging   │  │    production      │  │  │
 │  │  │  (base)    │  │ (práctica) │  │   (producción)     │  │  │
@@ -847,7 +847,7 @@ Una vez implementado, el boilerplate podrá probar:
 
 1. **Revisar y aprobar** esta propuesta
 2. **Crear cuenta/proyecto Neon** (gratis)
-3. **Crear branch** `feature/backend-api` en upex-dojo
+3. **Crear branch** `feature/backend-api` en upex-obi-wan
 4. **Implementar** fases 1-5
 5. **Crear rol** `qa_student` para estudiantes
 6. **Configurar GitHub Secret** `NEON_STAGING_DATABASE_URL` para el workflow de cleanup

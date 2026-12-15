@@ -96,7 +96,7 @@ export function RegisterForm() {
             Create an account
           </CardTitle>
           <CardDescription className="text-center">
-            Join UPEX DOJO to practice test automation
+            Join UPEX Obi Wan to practice test automation
           </CardDescription>
         </CardHeader>
         <form onSubmit={(event) => {
@@ -196,7 +196,7 @@ export function RegisterForm() {
               {' '}
               <Link
                 href="/login"
-                className="text-cyan-400 hover:text-cyan-300 underline-offset-4 hover:underline"
+                className="text-sky-700 hover:text-sky-600 dark:text-sky-300 dark:hover:text-sky-200 underline-offset-4 hover:underline"
                 data-testid="login-link"
               >
                 Sign in

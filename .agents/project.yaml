@@ -3,9 +3,9 @@
 # run `bun run agents:setup`. `bun run agents:schema --project` lists keys added upstream.
 
 project:
-  project_name: UPEX Dojo
+  project_name: UPEX Obi Wan
   project_key: OB
-  webapp_domain: dojo.upexgalaxy.com
+  webapp_domain: obiwan.upexgalaxy.com
 
 backend:
   backend_repo: .
@@ -86,7 +86,7 @@ git_strategy:
   strategy: github-flow
   description: >
     staging is the default and active integration/deployment branch linked to Vercel
-    (https://dojo.upexgalaxy.com). The legacy main branch is read-only and obsolete;
+    (https://obiwan.upexgalaxy.com). The legacy main branch is read-only and obsolete;
     never open PRs against main. Feature, fix, and chore branches cut from origin/staging
     and merge back into staging via PR.
   branches:
@@ -368,6 +368,6 @@ environments:
     api_url: http://localhost:3000/api
     db_project_ref: null
   staging:
-    web_url: https://dojo.upexgalaxy.com
-    api_url: https://dojo.upexgalaxy.com/api
+    web_url: https://obiwan.upexgalaxy.com
+    api_url: https://obiwan.upexgalaxy.com/api
     db_project_ref: null

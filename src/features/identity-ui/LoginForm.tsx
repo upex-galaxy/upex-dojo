@@ -87,7 +87,7 @@ export function LoginForm({ practiceLoginEnabled }: LoginFormProps) {
             Sign in to your board
           </CardTitle>
           <CardDescription className="text-center">
-            Use your UPEX Dojo account credentials
+            Use your UPEX Obi Wan account credentials
           </CardDescription>
         </CardHeader>
         <form onSubmit={(event) => {
@@ -153,7 +153,7 @@ export function LoginForm({ practiceLoginEnabled }: LoginFormProps) {
               {' '}
               <Link
                 href="/register"
-                className="text-cyan-400 hover:text-cyan-300 underline-offset-4 hover:underline"
+                className="text-sky-700 hover:text-sky-600 dark:text-sky-300 dark:hover:text-sky-200 underline-offset-4 hover:underline"
                 data-testid="register-link"
               >
                 Create one

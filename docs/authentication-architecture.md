@@ -1,6 +1,6 @@
 # Authentication Architecture
 
-Technical documentation for developers working on the UPEX DOJO authentication system.
+Technical documentation for developers working on the UPEX Obi Wan authentication system.
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ Technical documentation for developers working on the UPEX DOJO authentication s
 
 ## Overview
 
-UPEX DOJO implements a **dual authentication system** that supports both:
+UPEX Obi Wan implements a **dual authentication system** that supports both:
 
 1. **Session-based authentication** via Auth.js v5 (for UI/browser interactions)
 2. **Token-based authentication** via JWT Bearer tokens (for API/testing framework integrations)
@@ -414,7 +414,7 @@ if (!parsed.success) {
 ```bash
 # .env
 DATABASE_URL="postgresql://user:pass@host:5432/db?sslmode=require"
-NEXTAUTH_URL="https://dojo.upexgalaxy.com"
+NEXTAUTH_URL="https://obiwan.upexgalaxy.com"
 NEXTAUTH_SECRET="your-super-secret-key-at-least-32-characters"
 ```
 
@@ -475,11 +475,11 @@ export default async function MyPage() {
 # Login via UI, cookies automatically sent
 
 # Method 2: Bearer Token (API/testing)
-TOKEN=$(curl -s -X POST https://dojo.upexgalaxy.com/api/auth/login \
+TOKEN=$(curl -s -X POST https://obiwan.upexgalaxy.com/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"testuser@upex.dev","password":"Test123!"}' \
   | jq -r '.access_token')
 
-curl https://dojo.upexgalaxy.com/api/tasks \
+curl https://obiwan.upexgalaxy.com/api/tasks \
   -H "Authorization: Bearer $TOKEN"
 ```

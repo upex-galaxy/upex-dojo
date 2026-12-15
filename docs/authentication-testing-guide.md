@@ -1,6 +1,6 @@
 # Authentication Testing Guide
 
-Practical guide for QA engineers testing the UPEX DOJO authentication system.
+Practical guide for QA engineers testing the UPEX Obi Wan authentication system.
 
 ## Table of Contents
 
@@ -18,13 +18,13 @@ Practical guide for QA engineers testing the UPEX DOJO authentication system.
 
 | Environment | URL | Branch |
 |-------------|-----|--------|
-| **Staging (Production)** | https://dojo.upexgalaxy.com | `staging` |
+| **Staging (Production)** | https://obiwan.upexgalaxy.com | `staging` |
 | **Local** | http://localhost:3000 | - |
 
 ### API Documentation
 
-- **Swagger UI**: https://dojo.upexgalaxy.com/api/docs
-- **OpenAPI Spec**: https://dojo.upexgalaxy.com/api/swagger.json
+- **Swagger UI**: https://obiwan.upexgalaxy.com/api/docs
+- **OpenAPI Spec**: https://obiwan.upexgalaxy.com/api/swagger.json
 
 ---
 
@@ -117,7 +117,7 @@ These accounts are seeded in the database and available in both staging and loca
 ### Base URL
 
 ```
-Staging: https://dojo.upexgalaxy.com
+Staging: https://obiwan.upexgalaxy.com
 Local:   http://localhost:3000
 ```
 
@@ -151,7 +151,7 @@ Local:   http://localhost:3000
 
 **Request**:
 ```bash
-curl -X POST https://dojo.upexgalaxy.com/api/auth/login \
+curl -X POST https://obiwan.upexgalaxy.com/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "testuser@upex.dev", "password": "Test123!"}'
 ```
@@ -180,10 +180,10 @@ curl -X POST https://dojo.upexgalaxy.com/api/auth/login \
 TOKEN="eyJhbGciOiJIUzI1NiIs..."
 
 # Use in requests
-curl https://dojo.upexgalaxy.com/api/auth/me \
+curl https://obiwan.upexgalaxy.com/api/auth/me \
   -H "Authorization: Bearer $TOKEN"
 
-curl https://dojo.upexgalaxy.com/api/tasks \
+curl https://obiwan.upexgalaxy.com/api/tasks \
   -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -191,7 +191,7 @@ curl https://dojo.upexgalaxy.com/api/tasks \
 
 **Request**:
 ```bash
-curl https://dojo.upexgalaxy.com/api/auth/me \
+curl https://obiwan.upexgalaxy.com/api/auth/me \
   -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -352,7 +352,7 @@ test('API authentication', async ({ request }) => {
 import pytest
 import requests
 
-BASE_URL = "https://dojo.upexgalaxy.com"
+BASE_URL = "https://obiwan.upexgalaxy.com"
 
 @pytest.fixture
 def auth_token():
@@ -410,7 +410,7 @@ import static org.hamcrest.Matchers.*;
 
 public class AuthenticationTest {
 
-    private static String baseUrl = "https://dojo.upexgalaxy.com";
+    private static String baseUrl = "https://obiwan.upexgalaxy.com";
     private String accessToken;
 
     @BeforeAll
@@ -473,7 +473,7 @@ public class AuthenticationTest {
 #!/bin/bash
 # auth-test.sh
 
-BASE_URL="https://dojo.upexgalaxy.com"
+BASE_URL="https://obiwan.upexgalaxy.com"
 
 echo "=== Test 1: Successful Login ==="
 RESPONSE=$(curl -s -X POST "$BASE_URL/api/auth/login" \
@@ -536,10 +536,10 @@ echo "All tests passed!"
 **Debug**:
 ```bash
 # Check cookies
-curl -v https://dojo.upexgalaxy.com/login 2>&1 | grep -i cookie
+curl -v https://obiwan.upexgalaxy.com/login 2>&1 | grep -i cookie
 
 # Verify session with API
-curl https://dojo.upexgalaxy.com/api/auth/me \
+curl https://obiwan.upexgalaxy.com/api/auth/me \
   -H "Cookie: __Secure-authjs.session-token=YOUR_TOKEN"
 ```
 
@@ -598,7 +598,7 @@ When debugging auth issues, capture:
 
 ```bash
 # Verbose curl for debugging
-curl -v -X POST https://dojo.upexgalaxy.com/api/auth/login \
+curl -v -X POST https://obiwan.upexgalaxy.com/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"testuser@upex.dev","password":"Test123!"}' 2>&1
 ```

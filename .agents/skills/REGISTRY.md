@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-12-14T22:14:02.385Z`
+> Generated: `2026-12-15T11:00:00.672Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-dev-core/references/skill-resolver.md`
 
@@ -316,7 +316,7 @@ Skills indexed: 25
 
 ## Skill: jungla
 
-**Purpose**: El Jungla, the Forward-Deployed Engineer (FDE) of UPEX Dojo: a day-long conductor session (6:00-21:00 ART) running on OpenCode (free/chea...
+**Purpose**: El Jungla, the Forward-Deployed Engineer (FDE) of UPEX Obi Wan: a day-long conductor session (6:00-21:00 ART) running on OpenCode (free/c...
 
 **Compact Rules**:
 - **The checkout is shared with the owner.** Stage explicit paths only (never `git add -A` / `.`), never a global discard (Critical Rule #13), read `git status` before every commit, and fast-forward `staging` only on a clean tree.

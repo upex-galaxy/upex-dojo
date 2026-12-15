@@ -24,8 +24,8 @@ import { buildQaConfig, QaShell } from '@features/qa-guide';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Software Testability Guide for QA | UPEX Dojo',
-  description: 'Community QA onboarding, disposable board access, live OpenAPI links, data-testid map, and safe database setup for UPEX Dojo.',
+  title: 'Software Testability Guide for QA | UPEX Obi Wan',
+  description: 'Community QA onboarding, disposable board access, live OpenAPI links, data-testid map, and safe database setup for UPEX Obi Wan.',
 };
 
 export default async function QaPage() {

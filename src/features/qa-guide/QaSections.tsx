@@ -48,7 +48,7 @@ export function QaSections({
           <h2 className="text-2xl font-bold">Choose your entry path</h2>
         </div>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-          UPEX Dojo separates anonymous UI drills from private Kanban board state and restricted database access.
+          UPEX Obi Wan separates anonymous UI drills from private Kanban board state and restricted database access.
           Pick the surface you are testing below:
         </p>
 
@@ -60,7 +60,7 @@ export function QaSections({
             </p>
             <Link
               href={config.paths.exercises}
-              className="inline-flex text-sm text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+              className="inline-flex text-sm text-sky-700 hover:text-sky-600 dark:text-sky-300 dark:hover:text-sky-200 underline underline-offset-4"
             >
               Open component catalog
             </Link>
@@ -91,7 +91,7 @@ export function QaSections({
               href={config.jiraUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-sm text-sky-700 hover:text-sky-600 dark:text-sky-300 dark:hover:text-sky-200 underline underline-offset-4"
               data-testid="qa-jira-link"
             >
               Open Jira
@@ -107,7 +107,7 @@ export function QaSections({
         <div className="flex items-center gap-2">
           <Badge variant="outline">2. UI</Badge>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Blocks className="h-5 w-5 text-cyan-400 shrink-0" />
+            <Blocks className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             First UI verification
           </h2>
         </div>
@@ -116,7 +116,7 @@ export function QaSections({
           <li>
             Open
             {' '}
-            <Link href="/components/input/buttons" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
+            <Link href="/components/input/buttons" className="text-sky-700 hover:text-sky-600 dark:text-sky-300 dark:hover:text-sky-200 underline underline-offset-4">
               /components/input/buttons
             </Link>
             {' '}
@@ -155,7 +155,7 @@ export function QaSections({
         <div className="flex items-center gap-2">
           <Badge variant="outline">3. API</Badge>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <FileJson className="h-5 w-5 text-cyan-400 shrink-0" />
+            <FileJson className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             OpenAPI contract and Bearer auth
           </h2>
         </div>
@@ -197,7 +197,7 @@ export function QaSections({
         <p className="text-xs text-muted-foreground">
           Legacy compatibility alias:
           {' '}
-          <Link href={config.paths.legacySpec} target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline underline-offset-4">
+          <Link href={config.paths.legacySpec} target="_blank" rel="noopener noreferrer" className="text-sky-700 dark:text-sky-300 underline underline-offset-4">
             {absoluteLegacySpecUrl}
           </Link>
         </p>
@@ -209,7 +209,7 @@ export function QaSections({
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {config.runnerEnvVars.map(envVar => (
-              <code key={envVar} className="text-xs font-mono px-2 py-1 rounded bg-muted text-cyan-300">
+              <code key={envVar} className="text-xs font-mono px-2 py-1 rounded bg-muted text-sky-700 dark:text-sky-300">
                 {envVar}
               </code>
             ))}
@@ -228,13 +228,13 @@ export function QaSections({
         <div className="flex items-center gap-2">
           <Badge variant="outline">4. Database</Badge>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Database className="h-5 w-5 text-cyan-400 shrink-0" />
+            <Database className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             Read-only PostgreSQL access
           </h2>
         </div>
 
-        <div className="rounded-xl border border-amber-500/40 bg-amber-950/20 p-4 sm:p-5 space-y-3">
-          <div className="flex items-center gap-2 text-amber-200 font-semibold text-sm">
+        <div className="rounded-xl border border-amber-500/40 bg-amber-50/80 dark:bg-amber-950/25 p-4 sm:p-5 space-y-3">
+          <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-semibold text-sm">
             <ShieldAlert className="h-4 w-4 shrink-0" />
             <span>Credentials are never published in git or on this page</span>
           </div>
@@ -284,7 +284,7 @@ export function QaSections({
           </p>
           <div className="flex flex-wrap gap-2">
             {config.dbEnvVars.map(envVar => (
-              <code key={envVar} className="text-xs font-mono px-2 py-1 rounded bg-muted text-cyan-300">
+              <code key={envVar} className="text-xs font-mono px-2 py-1 rounded bg-muted text-sky-700 dark:text-sky-300">
                 {envVar}
               </code>
             ))}
@@ -308,7 +308,7 @@ export function QaSections({
         <div className="flex items-center gap-2">
           <Badge variant="outline">5. Selectors</Badge>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Terminal className="h-5 w-5 text-cyan-400 shrink-0" />
+            <Terminal className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             Stable data-testid reference
           </h2>
         </div>
@@ -326,7 +326,7 @@ export function QaSections({
         <div className="flex items-center gap-2">
           <Badge variant="outline">6. Help</Badge>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-cyan-400 shrink-0" />
+            <HelpCircle className="h-5 w-5 text-sky-700 dark:text-sky-300 shrink-0" />
             Troubleshooting
           </h2>
         </div>
