@@ -40,6 +40,7 @@ export function TaskModal({ open, onOpenChange, task, onSubmit }: TaskModalProps
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState<TaskPriority>('medium');
   const [isLoading, setIsLoading] = useState(false);
+  const [titleError, setTitleError] = useState('');
 
   const isEditing = !!task;
 
@@ -54,14 +55,17 @@ export function TaskModal({ open, onOpenChange, task, onSubmit }: TaskModalProps
       setDescription('');
       setPriority('medium');
     }
+    setTitleError('');
   }, [task, open]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!title.trim()) {
+      setTitleError('Title is required.');
       return;
     }
 
+    setTitleError('');
     setIsLoading(true);
     try {
       await onSubmit({
@@ -98,13 +102,29 @@ export function TaskModal({ open, onOpenChange, task, onSubmit }: TaskModalProps
               <Input
                 id="title"
                 value={title}
-                onChange={event => setTitle(event.target.value)}
+                onChange={(event) => {
+                  setTitle(event.target.value);
+                  if (titleError) {
+                    setTitleError('');
+                  }
+                }}
                 placeholder="Enter task title"
                 maxLength={200}
-                required
                 disabled={isLoading}
+                aria-invalid={titleError ? true : undefined}
+                aria-describedby={titleError ? 'task-title-error' : undefined}
                 data-testid="task-title-input"
               />
+              {titleError && (
+                <p
+                  id="task-title-error"
+                  role="alert"
+                  className="text-sm font-medium text-destructive"
+                  data-testid="task-title-error"
+                >
+                  {titleError}
+                </p>
+              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="description">Description (optional)</Label>
@@ -155,7 +175,7 @@ export function TaskModal({ open, onOpenChange, task, onSubmit }: TaskModalProps
             </Button>
             <Button
               type="submit"
-              disabled={isLoading || !title.trim()}
+              disabled={isLoading}
               data-testid="task-submit-button"
             >
               {isLoading
