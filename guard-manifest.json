@@ -54,7 +54,10 @@
         "LoginFormProps",
         "PracticeLogin",
         "PracticeLoginProps",
-        "RegisterForm"
+        "RegisterForm",
+        "RegisterFormValues",
+        "extractRegisterApiError",
+        "validateRegisterForm"
       ]
     },
     {
