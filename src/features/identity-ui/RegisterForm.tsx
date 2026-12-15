@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { extractRegisterApiError, validateRegisterForm } from './registerValidation';
 
 export function RegisterForm() {
   const router = useRouter();
@@ -35,15 +36,19 @@ export function RegisterForm() {
     setError('');
     setSuccess(false);
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
+    const validationError = validateRegisterForm({
+      name,
+      email,
+      password,
+      confirmPassword,
+    });
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return;
-    }
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
 
     setIsLoading(true);
 
@@ -51,20 +56,20 @@ export function RegisterForm() {
       const response = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name: trimmedName, email: trimmedEmail, password }),
       });
 
-      const data = await response.json();
+      const data: unknown = await response.json();
 
       if (!response.ok) {
-        setError(data.error || 'Registration failed');
+        setError(extractRegisterApiError(data));
         return;
       }
 
       setSuccess(true);
 
       const result = await signIn('credentials', {
-        email,
+        email: trimmedEmail,
         password,
         redirect: false,
       });
@@ -99,9 +104,11 @@ export function RegisterForm() {
             Join UPEX Obi Wan to practice test automation
           </CardDescription>
         </CardHeader>
-        <form onSubmit={(event) => {
-          void handleSubmit(event);
-        }}
+        <form
+          noValidate
+          onSubmit={(event) => {
+            void handleSubmit(event);
+          }}
         >
           <CardContent className="space-y-4">
             {error && (
