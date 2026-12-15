@@ -1,74 +1,35 @@
+import { authenticateForToken } from '@features/identity';
+import { checkAuthRateLimit, getClientRateKey } from '@platform/rate-limit';
 import { NextResponse } from 'next/server';
-import { db, users } from '@/db';
-import { eq } from 'drizzle-orm';
-import bcrypt from 'bcryptjs';
-import { z } from 'zod';
-import { SignJWT } from 'jose';
-
-const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
-});
-
-const EXPIRES_IN = 86400; // 24 hours in seconds
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const parsed = loginSchema.safeParse(body);
-
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: 'Invalid email or password format' },
-        { status: 400 }
-      );
-    }
-
-    const { email, password } = parsed.data;
-
-    const user = await db.query.users.findFirst({
-      where: eq(users.email, email),
+    const rate = checkAuthRateLimit({
+      key: getClientRateKey(request, 'auth-login'),
+      limit: 30,
+      windowMs: 60_000,
     });
-
-    if (!user) {
+    if (!rate.allowed) {
       return NextResponse.json(
-        { error: 'Invalid credentials' },
-        { status: 401 }
+        { error: 'Too many login attempts. Please wait and try again.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } },
       );
     }
 
-    const passwordMatch = await bcrypt.compare(password, user.passwordHash);
-
-    if (!passwordMatch) {
-      return NextResponse.json(
-        { error: 'Invalid credentials' },
-        { status: 401 }
-      );
+    const body = await request.json();
+    const result = await authenticateForToken(body);
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
     }
-
-    // Generate JWT using jose (same algorithm as NextAuth)
-    const secret = new TextEncoder().encode(process.env.NEXTAUTH_SECRET);
-
-    const token = await new SignJWT({
-      id: user.id,
-      email: user.email,
-      name: user.name,
-    })
-      .setProtectedHeader({ alg: 'HS256' })
-      .setIssuedAt()
-      .setExpirationTime(`${EXPIRES_IN}s`)
-      .sign(secret);
 
     return NextResponse.json({
-      access_token: token,
-      token_type: 'Bearer',
-      expires_in: EXPIRES_IN,
+      access_token: result.access_token,
+      token_type: result.token_type,
+      expires_in: result.expires_in,
     });
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Login error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

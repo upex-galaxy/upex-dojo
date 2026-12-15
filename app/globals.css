@@ -17,9 +17,10 @@
     --popover: 215 22% 11%;
     --popover-foreground: 210 25% 93%;
 
-    /* Neon Violet accent */
-    --primary: 270 91% 65%;             /* #a855f7 */
-    --primary-foreground: 210 25% 98%;
+    /* Filled action token (#6D28D9 on white = 7.5:1) separated from link accent */
+    --primary: 263 70% 50%;             /* #6d28d9 */
+    --primary-foreground: 0 0% 100%;    /* #ffffff */
+    --link: 187 92% 62%;                /* #22d3ee cyan link on dark surfaces */
 
     --secondary: 215 18% 15%;           /* #21262d */
     --secondary-foreground: 210 25% 93%;
@@ -34,9 +35,9 @@
     --destructive-foreground: 210 25% 98%;
 
     /* GitHub Dark borders */
-    --border: 215 14% 21%;              /* #30363d */
-    --input: 215 14% 25%;
-    --ring: 270 91% 65%;                /* Violet focus ring */
+    --border: 215 14% 24%;              /* #343b44 */
+    --input: 215 14% 28%;
+    --ring: 270 91% 72%;                /* High-visibility violet focus ring */
 
     --radius: 0.5rem;
 
@@ -91,7 +92,8 @@ textarea {
 
 /* Ensure links are visible */
 a:not([class]) {
-  @apply text-primary hover:text-primary/80 underline-offset-4 hover:underline;
+  color: hsl(var(--link));
+  @apply underline-offset-4 hover:underline;
 }
 
 /* Ensure table borders are visible */
@@ -106,7 +108,8 @@ td {
 
 /* Ensure proper contrast for code */
 code {
-  @apply bg-muted text-primary px-1 py-0.5 rounded;
+  color: hsl(var(--link));
+  @apply bg-muted px-1 py-0.5 rounded;
 }
 
 /* Custom scrollbar for dark theme */
