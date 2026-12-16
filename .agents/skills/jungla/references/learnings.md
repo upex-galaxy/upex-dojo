@@ -33,3 +33,13 @@ Format: `## AAAA-MM-DD · <title>` then what happened, the evidence, and what to
 - Before any merge run `bun run git:policy verify --merge staging` and obey exit 1. Never `gh pr merge --auto` here
   while nothing on the host requires a check.
 - The judge installs with `--production`: whatever `scripts/edd.ts` imports belongs in `dependencies`.
+
+## 2026-12-16 · After a merge, read the Vercel deployment: PRs get no build check
+
+- PRs here get no Vercel preview, so the first build of a change is the production one. After every merge read the
+  deployment status of the merge SHA.
+- A production build failed while a `vercel deploy --force` preview of the same commit passed: the restored build
+  cache plus a very old `postcss` at the lockfile root. The preview without cache separates cache faults from code
+  faults without touching production.
+- `acli` can print "unknown error" on a Jira transition that did apply: read the status back.
+- A Backlog story reaches `Ready For Dev` only through `Shift-Left QA`.
