@@ -85,6 +85,10 @@ describe('task queries are scoped to the signed-in user', () => {
 });
 
 describe('task limit per user', () => {
+  it('is 30 tasks', () => {
+    expect(MAX_TASKS_PER_USER).toBe(30);
+  });
+
   it('creates the last task allowed', async () => {
     storedCount = MAX_TASKS_PER_USER - 1;
 
