@@ -24,3 +24,12 @@ Format: `## AAAA-MM-DD · <title>` then what happened, the evidence, and what to
   2026-12-15 `gh pr merge --squash --auto` merged PR #6 with no review once checks were green. So the
   policy text and the host behaviour disagree: read the PR back (`gh pr view <n> --json state`) instead
   of trusting either, and never assume a merged PR still carries a commit you pushed after it.
+
+## 2026-12-16 · A red `edd/evidence` is a stop, not noise
+
+- The EDD judge had been crashing before judging (`Cannot find package`), so `edd/evidence` was red on every PR, and
+  PRs still merged: the host requires no check. The 2026-12-15 note "merged with no review once checks were green"
+  was wrong about "green".
+- Before any merge run `bun run git:policy verify --merge staging` and obey exit 1. Never `gh pr merge --auto` here
+  while nothing on the host requires a check.
+- The judge installs with `--production`: whatever `scripts/edd.ts` imports belongs in `dependencies`.
